@@ -40,25 +40,25 @@ export default function Home() {
           <div className="container mx-auto px-4 py-4">
             <div className="flex justify-between items-center">
               <div className="flex items-center space-x-2">
-                <img src="/logo-hero.png" alt="HS Cricket" className="h-29" />
+                <img src="/logo-hero.png" alt="HS Cricket" className="h-16 sm:h-20 md:h-24 lg:h-29" />
               </div>
-              <nav className="flex items-center space-x-4">
+              <nav className="flex items-center space-x-2 sm:space-x-4">
                 {isAuthenticated ? (
                   <>
-                    <span className="text-sm text-white/80 hidden md:inline">Welcome, {user?.username}!</span>
-                    <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10" onClick={() => setLocation("/dashboard")}>
+                    <span className="text-xs sm:text-sm text-white/80 hidden md:inline">Welcome, {user?.username}!</span>
+                    <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10 text-xs sm:text-sm px-2 sm:px-4" onClick={() => setLocation("/dashboard")}>
                       Dashboard
                     </Button>
-                    <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10" onClick={handleLogout}>
+                    <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10 text-xs sm:text-sm px-2 sm:px-4" onClick={handleLogout}>
                       Logout
                     </Button>
                   </>
                 ) : (
                   <>
-                    <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10" onClick={() => setLocation("/login")}>
+                    <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10 text-xs sm:text-sm px-2 sm:px-4" onClick={() => setLocation("/login")}>
                       Login
                     </Button>
-                    <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => setLocation("/register")}>
+                    <Button size="sm" className="bg-green-600 hover:bg-green-700 text-xs sm:text-sm px-2 sm:px-4" onClick={() => setLocation("/register")}>
                       Register
                     </Button>
                   </>
@@ -122,10 +122,10 @@ export default function Home() {
 
             {/* Center Content */}
             <div className="text-center max-w-3xl mx-auto px-4 py-12">
-              <h2 className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-transparent">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-transparent leading-tight">
                 Play Fantasy Cricket
               </h2>
-              <p className="text-xl md:text-2xl lg:text-3xl mb-8 text-gray-200 font-medium whitespace-nowrap">
+              <p className="text-sm sm:text-base md:text-xl lg:text-2xl xl:text-3xl mb-8 text-gray-200 font-medium">
                 Create Your Dream Team Today - Join Contest - Play & Learn
               </p>
               {!isAuthenticated && (

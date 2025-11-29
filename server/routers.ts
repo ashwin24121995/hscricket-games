@@ -23,6 +23,7 @@ import {
 import {
   createUserTeam,
   getUserTeamsByContest,
+  getUserTeams,
   getUserTeam,
   updateTeamPoints,
   getTeamPlayers,
@@ -368,6 +369,11 @@ export const appRouter = router({
 
     getPlayers: publicProcedure.input(z.object({ teamId: z.number() })).query(async ({ input }) => {
       return await getTeamPlayers(input.teamId);
+    }),
+
+    getUserTeams: protectedProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) throw new Error("Not authenticated");
+      return await getUserTeams(ctx.user.id);
     }),
   }),
 

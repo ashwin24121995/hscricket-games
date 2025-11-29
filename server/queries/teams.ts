@@ -102,6 +102,17 @@ export async function getUserTeamsByContest(userId: number, contestId: number) {
     .where(and(eq(userTeams.userId, userId), eq(userTeams.contestId, contestId)));
 }
 
+export async function getUserTeams(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  return await db
+    .select()
+    .from(userTeams)
+    .where(eq(userTeams.userId, userId))
+    .orderBy(userTeams.createdAt);
+}
+
 export async function getUserTeam(teamId: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
