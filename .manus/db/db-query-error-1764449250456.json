@@ -1,0 +1,8 @@
+{
+  "query": "ALTER TABLE users \nADD COLUMN username VARCHAR(50) AFTER id,\nADD COLUMN passwordHash VARCHAR(255) AFTER email,\nADD COLUMN avatar TEXT AFTER name,\nADD COLUMN totalPoints INT DEFAULT 0 NOT NULL AFTER role,\nADD COLUMN contestsJoined INT DEFAULT 0 NOT NULL AFTER totalPoints,\nADD COLUMN contestsWon INT DEFAULT 0 NOT NULL AFTER contestsJoined;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user Hbsm33TssSr3JiD.dbad1b70f57c --database gHHvAAaHyz7L6qy27ugd5J --execute ALTER TABLE users \nADD COLUMN username VARCHAR(50) AFTER id,\nADD COLUMN passwordHash VARCHAR(255) AFTER email,\nADD COLUMN avatar TEXT AFTER name,\nADD COLUMN totalPoints INT DEFAULT 0 NOT NULL AFTER role,\nADD COLUMN contestsJoined INT DEFAULT 0 NOT NULL AFTER totalPoints,\nADD COLUMN contestsWon INT DEFAULT 0 NOT NULL AFTER contestsJoined;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'totalpoints' in 'users'"
+  ]
+}

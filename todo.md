@@ -1,0 +1,302 @@
+# HS Cricket - Fantasy Cricket Platform TODO
+
+## Backend Development
+- [x] Create database schema with all tables (users, matches, players, contests, teams, leaderboards)
+- [x] Install bcryptjs for password hashing
+- [x] Create custom authentication API (register, login, logout)
+- [x] Create matches API endpoints
+- [x] Create players API endpoints
+- [x] Create contests API endpoints
+- [x] Create teams API endpoints with validation
+- [x] Create leaderboards API endpoints
+- [x] Create points calculation engine
+- [x] Push database schema to production
+
+## Frontend Pages
+- [x] Create login page
+- [x] Create registration page
+- [x] Create home page with featured matches and contests
+- [x] Create matches listing page
+- [x] Create match details page
+- [x] Create contest listing page
+- [x] Create team builder page with player selection
+- [ ] Create my contests/teams dashboard
+- [x] Create leaderboard page
+- [ ] Create user profile page
+- [ ] Create how to play page
+
+## UI/UX Design
+- [x] Apply green and white color theme
+- [x] Create responsive mobile design
+- [ ] Add cricket-themed graphics
+- [x] Design player cards with stats
+- [x] Design contest cards
+- [x] Add loading states and animations
+
+## Features
+- [x] Implement 100 credit budget system
+- [x] Add team composition rules (11 players, roles)
+- [x] Add captain/vice-captain selection (2x, 1.5x points)
+- [x] Implement real-time points calculation
+- [ ] Add live match updates simulation
+- [x] Create contest join functionality
+- [x] Add private contest with entry codes
+
+## Testing & Deployment
+- [x] Add sample matches and players for demo
+- [ ] Test complete user registration and login flow
+- [ ] Test team creation with all validations
+- [ ] Test points calculation
+- [ ] Create checkpoint for deployment
+
+## Legal & Compliance
+- [x] Add 18+ disclaimers to homepage and footer
+- [x] Add state restriction notice (AP, Assam, Nagaland, Odisha, Sikkim, Telangana)
+- [x] Add "No real money" disclaimer
+- [x] Add "Entertainment and educational purposes only" notice
+- [x] Add Social Casino Game classification notice
+- [ ] Create 18+ age verification modal
+- [ ] Create state restriction check on registration
+
+## Additional Pages
+- [ ] About Us page
+- [ ] How To Play page
+- [ ] FAQ page
+- [ ] Terms and Conditions page
+- [ ] Privacy Policy page
+- [ ] Fair Play Policy page
+- [ ] Responsible Gaming page
+- [ ] Blog listing page
+- [ ] Contact Us page
+- [ ] Password Reset page
+- [ ] Enhanced Dashboard page
+- [ ] Profile Settings page
+
+## Homepage Improvements
+- [x] Redesign hero section with 6 team captains (3 left, 3 right)
+- [x] Add cricket player images/illustrations
+
+## Hero Section Images
+- [x] Find and download Pat Cummins image (left behind)
+- [x] Find and download Rohit Sharma image (center front)
+- [x] Find and download Ben Stokes image (right behind)
+- [x] Find and download Babar Azam image
+- [x] Find and download Kane Williamson image
+- [x] Find and download Temba Bavuma image
+- [x] Arrange left side with layered depth effect
+- [x] Arrange right side with layered depth effect
+
+## Responsive Design Fixes
+- [x] Make hero section captain images responsive on mobile/tablet
+- [x] Adjust layout for smaller screens
+
+## Avatar Generation
+- [x] Generate Rohit Sharma avatar in India blue jersey
+- [x] Generate Pat Cummins avatar in Australia yellow jersey
+- [x] Generate Ben Stokes avatar in England blue jersey
+- [x] Generate Babar Azam avatar in Pakistan green jersey
+- [x] Generate Kane Williamson avatar in New Zealand black jersey
+- [x] Generate Temba Bavuma avatar in South Africa green jersey
+- [x] Update homepage to use generated avatars
+
+## Layout Fixes
+- [x] Fix overlapping captain images on desktop
+- [x] Use full width space for better spacing
+- [x] Adjust positioning to prevent overlap
+- [x] Change to horizontal layout with all 6 captains in a row
+
+## Composite Images
+- [ ] Generate left composite image with Pat Cummins, Rohit Sharma, Ben Stokes layered
+- [ ] Generate right composite image with Babar Azam, Kane Williamson, Temba Bavuma layered
+- [ ] Update homepage to use composite images in original 3-column layout
+
+## Transparent Background
+- [x] Regenerate left composite image with transparent background
+- [x] Regenerate right composite image with transparent background
+- [x] Update homepage to use transparent images
+
+## Cricket Stadium Background
+- [x] Generate cricket stadium background image
+- [x] Add stadium background to hero section
+- [x] Adjust overlay and opacity for readability
+
+## Hero Text Optimization
+- [ ] Combine hero title and subtitle into 2 lines total
+
+## Hero Section Restructure
+- [x] Move captain images to corners for more center space
+- [x] Remove 18+, FREE TO PLAY, NO REAL MONEY badges
+- [x] Update subtitle to "Create Your Dream Team Today - Join Contest - Play & Learn"
+- [x] Keep only "For entertainment and educational purposes only" at bottom
+
+## Captain Image Positioning
+- [x] Move left captains to top-left corner
+- [x] Move right captains to top-right corner
+- [x] Stick images to corners (not centered)
+
+## Captain Image Size
+- [x] Increase captain image size to fill hero section height (w-96, h-full)
+
+## Subtitle Line Fix
+- [x] Force subtitle to display in single line (whitespace-nowrap)
+
+## Captain Vertical Positioning
+- [x] Move captains to bottom/middle of hero section instead of top
+
+## Scrolling Ticker
+- [x] Remove 18+ banner from top of page
+- [x] Remove state restrictions alert box
+- [x] Create black scrolling ticker bar after hero section
+- [x] Add 18+ and state restriction messages to ticker
+- [x] Implement continuous scrolling animation
+
+## Ticker Message Update
+- [x] Update ticker with complete compliance message (18+, no real money, entertainment only, state restrictions, social casino classification)
+
+## Ticker Display Fix
+- [x] Fix overlapping text in scrolling ticker
+- [x] Ensure smooth continuous scrolling animation
+- [x] Make ticker readable and clean
+
+## Social Casino Game Section
+- [x] Generate illustration image for Social Casino Game concept
+- [x] Create dedicated section explaining Social Casino Game classification
+- [x] Add professional layout with image and text
+
+## Homepage Content Sections with Images
+- [x] Generate About Us section image
+- [x] Create About Us section with left image, right text layout
+- [x] Generate Compliance section image
+- [x] Create Compliance section with left text, right image layout
+- [x] Generate How To Play section image
+- [x] Create How To Play section with left image, right text layout
+- [x] Generate Fair Play Policy section image
+- [x] Create Fair Play Policy section with left text, right image layout
+- [x] Generate Legal Compliance section image
+- [x] Create Legal Compliance section with left image, right text layout
+- [x] Generate USP section image
+- [x] Create USP section with left text, right image layout
+- [x] Generate Why Choose HS Cricket section image
+- [x] Create Why Choose HS Cricket section with left image, right text layout
+- [x] Generate Platform Features section image
+- [x] Create Platform Features section with left text, right image layout
+
+## Logo and Branding Assets
+- [x] Generate favicon (16x16, 32x32) based on HS Cricket logo
+- [x] Generate app icons (192x192, 512x512) for PWA
+- [x] Generate header logo (horizontal version)
+- [x] Generate footer logo (alternative version)
+- [x] Update HTML to include favicon references
+- [x] Update header to use new logo
+- [x] Update footer to use new logo
+- [x] Create manifest.json for PWA support
+
+## Layout Fixes
+- [x] Swap Social Casino Game section to left content, right image
+
+## Logo Improvements
+- [x] Regenerate header logo with transparent background
+- [x] Regenerate footer logo with transparent background
+- [x] Increase header logo size by 50% (h-10 to h-15)
+- [x] Increase footer logo size by 50% (h-16 to h-24)
+
+## Logo Size Correction
+- [x] Revert footer logo size back to h-16 (only header should be h-15)
+
+## Replace with Custom Logos
+- [x] Copy user-provided header logo (colored version)
+- [x] Copy user-provided footer logo (white version)
+
+## Hero Section Redesign
+- [x] Remove separate header section
+- [x] Move logo and Login/Register buttons into hero section
+- [x] Position logo and buttons at top of hero (absolute positioning)
+
+## Logo Visibility Fix
+- [x] Generate new header logo with white and green colors for dark backgrounds
+- [x] Ensure fully transparent background (no white/colored background)
+- [x] Replace current header logo with high-contrast version
+
+## Logo and Footer Updates
+- [x] Increase header logo size by 100% (h-12 to h-24)
+- [x] Move "Important Information" section below footer links
+
+## Hero Logo Final Updates
+- [x] Replace logo with user-provided image (image-removebg-preview(10).png)
+- [x] Increase logo size by 20% (h-24 to h-29)
+- [x] Remove header border line to blend seamlessly with hero
+
+## Header Transparency Fix
+- [x] Remove header background to prevent text overlap
+- [x] Make header area fully transparent
+
+## Hero Player Images Redesign
+- [x] Generate new left-side cricket player group image (better quality)
+- [x] Generate new right-side cricket player group image (better quality)
+- [x] Replace both player images in hero section
+
+## Remove Player Image Backgrounds
+- [x] Remove background from left player image to make it truly transparent
+- [x] Remove background from right player image to make it truly transparent
+
+## Add Black Backgrounds to Player Images
+- [x] Add dark/black background to left player image
+- [x] Add dark/black background to right player image
+
+## Replace with Clean Transparent Images
+- [x] Replace left player image with user-provided clean version
+- [x] Replace right player image with user-provided clean version
+
+## Redesign Upcoming Matches Section
+- [x] Generate stadium/cricket field background images
+- [x] Add team flag icons
+- [x] Improve card layout with better styling and hover effects
+- [x] Add match status badges and better date formatting
+- [x] Add icons for date, time, and match type
+
+## Redesign Footer Background
+- [x] Replace green footer background with dark navy gradient (matching hero)
+- [x] Keep footer content but improve styling
+- [x] Remove player images from footer
+- [x] Add subtle visual effects for interest
+
+## Remove How to Play Section and Update Footer Logo
+- [x] Remove the "How to Play" 3-card section before footer
+- [x] Replace footer logo with header logo (same as hero)
+
+## Fix Footer Logo Visibility
+- [x] Check which logo file exists and is visible on dark background
+- [x] Update footer to use same logo as header (logo-hero.png)
+
+## Update Footer with Company Address
+- [x] Remove Resources and Compliance columns
+- [x] Add Company Address section with proper formatting
+
+## Add Company Description to Footer
+- [x] Add new first column with HS Fantasy Cricket description and tagline
+- [x] Update footer grid to 4 columns
+
+## Add Arrow Icons to Footer Links
+- [x] Add arrow icons (→) to all clickable links in About section
+- [x] Add arrow icons (→) to all clickable links in Legal section
+
+## Create About Us Page
+- [x] Create AboutUs.tsx component with hero section
+- [x] Add company story and mission content
+- [x] Add vision and values section
+- [x] Add core values section
+- [x] Add why we're different section
+- [x] Include same footer as homepage
+- [x] Add route to App.tsx
+
+## Create Remaining Footer Pages
+- [x] Create HowToPlay.tsx page with hero and step-by-step guide
+- [x] Create FAQ.tsx page with hero and common questions/answers
+- [x] Create ContactUs.tsx page with hero and contact form
+- [x] Create TermsAndConditions.tsx page with hero and legal terms
+- [x] Create PrivacyPolicy.tsx page with hero and privacy information
+- [x] Create FairPlayPolicy.tsx page with hero and fair play rules
+- [x] Create ResponsibleGaming.tsx page with hero and gaming guidelines
+- [x] Create SocialCasinoGames.tsx page with hero and classification info
+- [x] Add all routes to App.tsx
+- [x] Footer already includes Social Casino Games link
