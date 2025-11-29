@@ -300,3 +300,25 @@
 - [x] Create SocialCasinoGames.tsx page with hero and classification info
 - [x] Add all routes to App.tsx
 - [x] Footer already includes Social Casino Games link
+
+## Fix Footer Pages Content and Layout
+- [x] Review How To Play page - fix content and layout issues
+- [x] Review FAQ page - ensure proper Q&A format and complete content
+- [x] Review Contact Us page - add contact form and proper layout
+- [x] Review Terms & Conditions - add complete legal terms
+- [x] Review Privacy Policy - add complete privacy information
+- [x] Review Fair Play Policy - add complete fair play rules
+- [x] Review Responsible Gaming - add complete gaming guidelines
+- [x] Review Social Casino Games - ensure complete explanation
+- [ ] Add images/visual elements to all pages
+
+## Comprehensive Legal Content Update
+- [x] Rewrite Terms & Conditions with complete, specific legal content covering all aspects of HS Cricket platform
+- [x] Include detailed sections on user rights, platform rules, contest mechanics, scoring disputes, account termination, etc.
+
+## Restore Custom Authentication
+- [x] Restore custom authentication functions in server/db.ts
+- [x] Restore auth procedures in server/routers.ts (register, login, me, updateProfile)
+- [x] Restore Login and Register pages
+- [x] Update App.tsx to include Login/Register routes
+- [x] Fix useAuth hook to work with custom auth
