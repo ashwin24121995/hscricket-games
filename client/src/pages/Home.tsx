@@ -14,7 +14,7 @@ export default function Home() {
 
   const { data: upcomingMatches, isLoading: matchesLoading } = trpc.matches.list.useQuery({
     status: "upcoming",
-    limit: 10,
+    limit: 20,
   });
 
   const { data: liveMatches } = trpc.matches.list.useQuery({

@@ -1,0 +1,48 @@
+# robots.txt for HS Cricket - Fantasy Cricket Platform
+
+# Allow all search engines to crawl the site
+User-agent: *
+Allow: /
+
+# Disallow private/user-specific pages
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /reset-password
+Disallow: /create-team/*
+Disallow: /contest/*/join
+
+# Disallow authentication pages (no need to index these)
+Disallow: /login
+Disallow: /register
+
+# Allow important public pages
+Allow: /
+Allow: /about
+Allow: /how-to-play
+Allow: /faq
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /fair-play
+Allow: /responsible-gaming
+Allow: /social-casino-games
+Allow: /leaderboard
+
+# Sitemap location
+Sitemap: https://hscricket.com/sitemap.xml
+
+# Crawl delay (optional - be nice to servers)
+Crawl-delay: 1
+
+# Specific rules for major search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1

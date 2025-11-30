@@ -398,3 +398,29 @@
 - [ ] Build notifications system (database schema, backend procedures)
 - [ ] Create notifications UI component
 - [ ] Integrate notifications into header/pages
+
+
+## SEO Files
+- [x] Create sitemap.xml with all public pages
+- [x] Create robots.txt with crawling rules
+- [x] Test sitemap accessibility
+
+
+## Google Ads Compliance (Cloaking Issue Fix)
+- [ ] Audit homepage for age gates, geo-blocks, or login walls
+- [ ] Add prominent "NO REAL MONEY" disclaimer at top of homepage
+- [ ] Make all compliance disclaimers highly visible (not hidden)
+- [ ] Ensure Social Casino Game classification is clear
+- [ ] Add visible 18+ warning without blocking content
+- [ ] Remove any elements that show different content to crawlers vs users
+- [ ] Ensure landing page matches ad content accurately
+- [ ] Test homepage accessibility for Google crawlers
+
+
+## Create 20 India Matches
+- [x] Create list of 20 India vs various teams matches (T20, ODI, Test)
+- [x] Add realistic match details (venue, date, time, series)
+- [x] Seed matches into database
+- [x] Enhance match cards UI on homepage
+- [x] Create comprehensive match details page with full information
+- [x] Add team lineups, player stats, and match context
