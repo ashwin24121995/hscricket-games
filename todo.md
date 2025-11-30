@@ -432,3 +432,8 @@
 - [x] Update all other pages to use /login and /register routes
 - [x] Remove Manus OAuth references from non-homepage pages
 - [x] Test authentication flow across all pages
+
+
+## Google Ads Conversion Tracking
+- [x] Add Google Ads gtag script to HTML head
+- [x] Verify gtag is loading on all pages
