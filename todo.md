@@ -384,3 +384,17 @@
 - [x] Implement global leaderboard
 - [x] Add contest-specific leaderboards
 - [x] Show rankings, prizes, and achievement badges
+
+
+## Remaining Features to Implement
+- [x] Add "About Social Casino Games" link to homepage footer
+- [x] Create SEO component with meta tags and structured data
+- [x] Add SEO to Home page
+- [x] Implement forgot password backend (database schema, functions, procedures)
+- [x] Create ResetPassword page for users to set new password
+- [x] Update Login page with forgot password functionality
+- [x] Create user Profile page with avatar, bio, favorite team
+- [x] Add profile edit functionality
+- [ ] Build notifications system (database schema, backend procedures)
+- [ ] Create notifications UI component
+- [ ] Integrate notifications into header/pages

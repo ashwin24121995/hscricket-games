@@ -175,3 +175,115 @@ export async function updateUserProfile(
     .set({ ...updates, updatedAt: new Date() })
     .where(eq(users.id, userId));
 }
+
+/**
+ * Password Reset Functions
+ */
+import { passwordResetTokens } from "../drizzle/schema";
+import crypto from "crypto";
+
+/**
+ * Create a password reset token for a user
+ */
+export async function createPasswordResetToken(email: string): Promise<string | null> {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  // Check if user exists
+  const userResult = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1);
+
+  if (userResult.length === 0) {
+    return null; // User not found
+  }
+
+  const user = userResult[0];
+
+  // Generate a secure random token
+  const token = crypto.randomBytes(32).toString("hex");
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
+
+  // Delete any existing tokens for this user
+  await db
+    .delete(passwordResetTokens)
+    .where(eq(passwordResetTokens.userId, user.id));
+
+  // Create new token
+  await db.insert(passwordResetTokens).values({
+    userId: user.id,
+    token,
+    expiresAt,
+  });
+
+  return token;
+}
+
+/**
+ * Verify password reset token and return user ID if valid
+ */
+export async function verifyPasswordResetToken(token: string): Promise<number | null> {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db
+    .select()
+    .from(passwordResetTokens)
+    .where(eq(passwordResetTokens.token, token))
+    .limit(1);
+
+  if (result.length === 0) {
+    return null; // Token not found
+  }
+
+  const resetToken = result[0];
+
+  // Check if token is expired
+  if (resetToken.expiresAt < new Date()) {
+    // Delete expired token
+    await db
+      .delete(passwordResetTokens)
+      .where(eq(passwordResetTokens.id, resetToken.id));
+    return null;
+  }
+
+  return resetToken.userId;
+}
+
+/**
+ * Reset user password using a valid token
+ */
+export async function resetPassword(token: string, newPassword: string): Promise<boolean> {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  // Verify token and get user ID
+  const userId = await verifyPasswordResetToken(token);
+  if (!userId) {
+    return false;
+  }
+
+  // Hash new password
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+
+  // Update user password
+  await db
+    .update(users)
+    .set({ passwordHash, updatedAt: new Date() })
+    .where(eq(users.id, userId));
+
+  // Delete the used token
+  await db
+    .delete(passwordResetTokens)
+    .where(eq(passwordResetTokens.token, token));
+
+  return true;
+}

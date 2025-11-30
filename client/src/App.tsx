@@ -6,8 +6,9 @@ import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+import ResetPassword from "@/pages/ResetPassword";
 import MatchDetails from "./pages/MatchDetails";
 import CreateTeam from "./pages/CreateTeam";
 import ContestDetails from "./pages/ContestDetails";
@@ -20,8 +21,9 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import FairPlayPolicy from "./pages/FairPlayPolicy";
 import ResponsibleGaming from "./pages/ResponsibleGaming";
 import SocialCasinoGames from "./pages/SocialCasinoGames";
-import Dashboard from "./pages/Dashboard";
-import Leaderboard from "./pages/Leaderboard";
+import Dashboard from "@/pages/Dashboard";
+import Leaderboard from "@/pages/Leaderboard";
+import Profile from "@/pages/Profile";
 
 function Router() {
   const [location] = useLocation();
@@ -45,8 +47,10 @@ function Router() {
       <Route path="/social-casino-games" component={SocialCasinoGames} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      <Route path="/reset-password" component={ResetPassword} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/profile" component={Profile} />
       <Route path="/match/:id" component={MatchDetails} />
       <Route path="/create-team/:matchId" component={CreateTeam} />
       <Route path="/contest/:id" component={ContestDetails} />

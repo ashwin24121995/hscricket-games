@@ -32,12 +32,28 @@ export default function Login() {
     loginMutation.mutate({ emailOrUsername, password });
   };
 
+  const resetPasswordMutation = trpc.auth.requestPasswordReset.useMutation({
+    onSuccess: (data) => {
+      toast.success(data.message);
+      // In development, show the token
+      if (data.token) {
+        toast.info(`Reset token (dev only): ${data.token}`);
+      }
+      setShowForgotPassword(false);
+      setResetEmail("");
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to send reset email");
+    },
+  });
+
   const handleForgotPassword = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement forgot password functionality
-    toast.info("Password reset link will be sent to your email");
-    setShowForgotPassword(false);
-    setResetEmail("");
+    if (!resetEmail) {
+      toast.error("Please enter your email");
+      return;
+    }
+    resetPasswordMutation.mutate({ email: resetEmail });
   };
 
   if (showForgotPassword) {
@@ -61,12 +77,7 @@ export default function Login() {
           </CardHeader>
           <form onSubmit={handleForgotPassword}>
             <CardContent className="space-y-4">
-              <Alert className="bg-blue-500/10 border-blue-500/50 text-blue-400">
-                <AlertCircle className="h-4 w-4" />
-                <AlertDescription>
-                  Password reset functionality will be implemented soon. Please contact support for assistance.
-                </AlertDescription>
-              </Alert>
+
               <div className="space-y-2">
                 <Label htmlFor="resetEmail" className="text-slate-300">Email Address</Label>
                 <div className="relative">

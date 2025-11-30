@@ -2,7 +2,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { createUser, authenticateUser, getUserById, updateUserProfile } from "./db";
+import { createUser, authenticateUser, getUserById, updateUserProfile, createPasswordResetToken, resetPassword } from "./db";
 import {
   getMatches,
   getMatchById,
@@ -163,6 +163,64 @@ export const appRouter = router({
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
       return { success: true } as const;
     }),
+
+    requestPasswordReset: publicProcedure
+      .input(z.object({ email: z.string().email() }))
+      .mutation(async ({ input }) => {
+        try {
+          const token = await createPasswordResetToken(input.email);
+          
+          if (!token) {
+            // Don't reveal if email exists or not for security
+            return {
+              success: true,
+              message: "If an account exists with this email, you will receive a password reset link."
+            };
+          }
+
+          // In production, send email with reset link
+          // For now, we'll return the token in development
+          const resetLink = `${process.env.VITE_APP_URL || 'http://localhost:3000'}/reset-password?token=${token}`;
+          
+          console.log("Password reset link:", resetLink);
+          
+          // TODO: Send email with resetLink
+          
+          return {
+            success: true,
+            message: "If an account exists with this email, you will receive a password reset link.",
+            token: process.env.NODE_ENV === 'development' ? token : undefined
+          };
+        } catch (error) {
+          console.error("Password reset error:", error);
+          throw new Error("Failed to process password reset request");
+        }
+      }),
+
+    resetPassword: publicProcedure
+      .input(
+        z.object({
+          token: z.string(),
+          newPassword: z.string().min(6),
+        })
+      )
+      .mutation(async ({ input }) => {
+        try {
+          const success = await resetPassword(input.token, input.newPassword);
+          
+          if (!success) {
+            throw new Error("Invalid or expired reset token");
+          }
+
+          return {
+            success: true,
+            message: "Password reset successfully"
+          };
+        } catch (error) {
+          console.error("Password reset error:", error);
+          throw new Error(error instanceof Error ? error.message : "Failed to reset password");
+        }
+      }),
 
     updateProfile: protectedProcedure
       .input(

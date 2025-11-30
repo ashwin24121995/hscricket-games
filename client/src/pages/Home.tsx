@@ -1,5 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import SEO, { getOrganizationSchema, getWebsiteSchema, getGameSchema } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +34,17 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50">
+      <SEO
+        title="Home"
+        description="HS Cricket - India's biggest fantasy cricket platform. Create your dream team, join contests, and compete with thousands of players. Free-to-play social casino game for entertainment and education."
+        keywords="fantasy cricket, cricket game, online cricket, fantasy sports, cricket contest, free cricket game, social casino game, dream11 alternative, cricket fantasy league"
+        canonicalUrl="https://hscricket.com"
+        structuredData={[
+          getOrganizationSchema(),
+          getWebsiteSchema(),
+          getGameSchema()
+        ]}
+      />
       {/* Hero Section with Header */}
       <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20 relative overflow-hidden">
         {/* Logo and Buttons - Top of Hero */}
@@ -970,6 +982,7 @@ export default function Home() {
                 <li><a href="/how-to-play" className="hover:text-green-400 transition-colors flex items-center gap-2">→ How To Play</a></li>
                 <li><a href="/faq" className="hover:text-green-400 transition-colors flex items-center gap-2">→ FAQ</a></li>
                 <li><a href="/contact" className="hover:text-green-400 transition-colors flex items-center gap-2">→ Contact Us</a></li>
+                <li><a href="/social-casino-games" className="hover:text-green-400 transition-colors flex items-center gap-2">→ About Social Casino Games</a></li>
               </ul>
             </div>
             <div>
