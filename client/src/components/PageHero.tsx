@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { getLoginUrl } from "@/const";
 
 interface PageHeroProps {
   title: string;
@@ -43,18 +42,18 @@ export default function PageHero({ title, subtitle, titleHighlight }: PageHeroPr
             />
           </Link>
           <div className="flex items-center gap-4">
-            <a
-              href={getLoginUrl()}
+            <Link
+              href="/login"
               className="px-6 py-2 text-white border border-white/30 rounded-lg hover:bg-white/10 transition-all"
             >
               Login
-            </a>
-            <a
-              href={getLoginUrl()}
+            </Link>
+            <Link
+              href="/register"
               className="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl"
             >
               Register
-            </a>
+            </Link>
           </div>
         </div>
       </div>

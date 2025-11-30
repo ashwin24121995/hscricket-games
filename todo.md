@@ -424,3 +424,11 @@
 - [x] Enhance match cards UI on homepage
 - [x] Create comprehensive match details page with full information
 - [x] Add team lineups, player stats, and match context
+
+
+## Fix Authentication Links Across All Pages
+- [x] Identify all pages using Manus OAuth login (getLoginUrl)
+- [x] Update DashboardLayout to use custom login/register routes
+- [x] Update all other pages to use /login and /register routes
+- [x] Remove Manus OAuth references from non-homepage pages
+- [x] Test authentication flow across all pages

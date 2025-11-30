@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { getLoginUrl } from "@/const";
 
 export default function AboutUs() {
   return (
@@ -26,18 +25,18 @@ export default function AboutUs() {
               />
             </Link>
             <div className="flex items-center gap-4">
-              <a
-                href={getLoginUrl()}
+              <Link
+                href="/login"
                 className="px-6 py-2 text-white border border-white/30 rounded-lg hover:bg-white/10 transition-all"
               >
                 Login
-              </a>
-              <a
-                href={getLoginUrl()}
+              </Link>
+              <Link
+                href="/register"
                 className="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl"
               >
                 Register
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -198,12 +197,12 @@ export default function AboutUs() {
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Experience fantasy cricket the way it should be - free, fair, and fun for everyone.
           </p>
-          <a
-            href={getLoginUrl()}
+          <Link
+            href="/register"
             className="inline-block px-8 py-4 bg-white text-green-600 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl"
           >
             Get Started - It's Free!
-          </a>
+          </Link>
         </div>
       </section>
 
