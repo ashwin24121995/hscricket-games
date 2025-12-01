@@ -103,7 +103,7 @@ export default function MatchDetails() {
         {/* Contests */}
         <div>
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-2xl font-bold text-green-700">Available Contests</h2>
+            <h2 className="text-2xl font-bold text-green-700">Available Challenges</h2>
             {isAuthenticated && (
               <Button
                 className="bg-green-600 hover:bg-green-700"
@@ -168,7 +168,7 @@ export default function MatchDetails() {
                         onClick={() => setLocation(`/contest/${contest.id}`)}
                         disabled={contest.status !== "open"}
                       >
-                        {contest.status === "open" ? "View Contest" : "Contest Full"}
+                        {contest.status === "open" ? "View Challenge" : "Challenge Full"}
                       </Button>
                     </div>
                   </CardContent>
@@ -178,7 +178,7 @@ export default function MatchDetails() {
           ) : (
             <Card className="border-green-200">
               <CardContent className="py-12 text-center">
-                <p className="text-gray-500 mb-4">No contests available for this match yet.</p>
+                <p className="text-gray-500 mb-4">No challenges available for this match yet.</p>
                 {isAuthenticated && (
                   <Button className="bg-green-600 hover:bg-green-700" onClick={() => setLocation(`/create-team/${matchId}`)}>
                     Be the first to create a team!

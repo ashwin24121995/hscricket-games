@@ -76,7 +76,7 @@ export default function ResponsibleGaming() {
                   </div>
                   <div className="bg-blue-50 p-4 rounded-lg">
                     <h4 className="font-bold mb-2">🎮 Entertainment, Not Obligation</h4>
-                    <p className="text-sm">Remember that this is entertainment. You're not obligated to participate in every contest.</p>
+                    <p className="text-sm">Remember that this is entertainment. You're not obligated to participate in every challenge.</p>
                   </div>
                 </div>
               </div>

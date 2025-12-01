@@ -449,3 +449,15 @@
 - [ ] Update other pages (Dashboard, About, etc.)
 - [ ] Update database schema if needed
 - [ ] Test all pages for compliance
+
+
+## Complete Keyword Removal (Final Pass)
+- [ ] Remove ALL "casino" references from Home.tsx
+- [ ] Remove ALL "casino" references from FAQ.tsx
+- [ ] Remove ALL "casino" references from TermsAndConditions.tsx
+- [ ] Remove ALL "casino" references from SEO.tsx
+- [ ] Replace ALL "contest" with "challenge" in remaining files (152 instances)
+- [ ] Remove/replace ALL "win" keywords with neutral alternatives
+- [ ] Remove/replace ALL "prize" keywords
+- [ ] Remove "Social Casino Game" section from homepage
+- [ ] Update all image references (social-casino-game.png)

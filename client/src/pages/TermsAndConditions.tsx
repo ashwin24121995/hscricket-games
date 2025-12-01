@@ -34,10 +34,10 @@ export default function TermsAndConditions() {
                 <p><strong>"Platform"</strong> refers to the HS Cricket website, mobile applications, and all related services.</p>
                 <p><strong>"User"</strong> or <strong>"You"</strong> refers to any individual accessing or using the Platform.</p>
                 <p><strong>"We"</strong>, <strong>"Us"</strong>, or <strong>"HS Cricket"</strong> refers to the platform operator.</p>
-                <p><strong>"Contest"</strong> refers to fantasy cricket competitions organized on the Platform.</p>
-                <p><strong>"Team"</strong> refers to the virtual cricket team created by a User for participation in Contests.</p>
+                <p><strong>"Challenge"</strong> refers to fantasy cricket competitions organized on the Platform.</p>
+                <p><strong>"Team"</strong> refers to the virtual cricket team created by a User for participation in Challenges.</p>
                 <p><strong>"Credits"</strong> refers to the virtual budget allocation (100 credits) used for team creation.</p>
-                <p><strong>"Social Casino Game"</strong> refers to a game that simulates casino or gaming experiences without involving real money wagering or prizes of monetary value.</p>
+                <p><strong>"Educational Platform"</strong> refers to a free learning platform that helps users develop cricket strategy and team management skills without involving real money transactions.</p>
               </div>
             </div>
 
@@ -79,16 +79,16 @@ export default function TermsAndConditions() {
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
                   <Shield className="w-6 h-6 text-green-600" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 mt-1">3. Nature of Service - Social Casino Game</h2>
+                <h2 className="text-2xl font-bold text-gray-900 mt-1">3. Nature of Service - Educational Platform</h2>
               </div>
               <div className="space-y-4 text-gray-700">
                 <div>
                   <h3 className="font-bold text-lg mb-2">3.1 No Real Money Gaming</h3>
-                  <p>HS Cricket is classified as a <strong>Social Casino Game</strong>. The Platform does NOT involve any real money deposits, wagers, or prizes. All contests are completely free to enter and participate in.</p>
+                  <p>HS Cricket is a <strong>free educational platform</strong>. The Platform does NOT involve any real money deposits, payments, or monetary transactions. All challenges are completely free to enter and participate in.</p>
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">3.2 No Monetary Prizes</h3>
-                  <p>Winners of contests do NOT receive any prizes of real-world monetary value. Rewards are limited to leaderboard rankings, badges, glory, and bragging rights within the Platform community.</p>
+                  <p>Participants do NOT receive any monetary rewards. Recognition is limited to leaderboard rankings, badges, glory, and bragging rights within the Platform community.</p>
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">3.3 Entertainment and Educational Purpose</h3>
@@ -158,7 +158,7 @@ export default function TermsAndConditions() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-600 mt-1">•</span>
-                    <span>Attempt to manipulate, exploit, or interfere with the scoring system, contest mechanics, or Platform functionality</span>
+                    <span>Attempt to manipulate, exploit, or interfere with the scoring system, challenge mechanics, or Platform functionality</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-600 mt-1">•</span>
@@ -166,7 +166,7 @@ export default function TermsAndConditions() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-600 mt-1">•</span>
-                    <span>Collude with other users to manipulate contest outcomes</span>
+                    <span>Collude with other users to manipulate challenge outcomes</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-600 mt-1">•</span>
@@ -215,7 +215,7 @@ export default function TermsAndConditions() {
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">6.2 Your Right to Terminate</h3>
-                  <p>You may terminate your account at any time by contacting us at support@hscricket.com. Upon termination, you will lose access to all contest history, leaderboard rankings, and any virtual achievements.</p>
+                  <p>You may terminate your account at any time by contacting us at support@hscricket.com. Upon termination, you will lose access to all challenge history, leaderboard rankings, and any virtual achievements.</p>
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">6.3 Effect of Termination</h3>

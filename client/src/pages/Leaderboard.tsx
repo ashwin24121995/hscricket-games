@@ -99,7 +99,7 @@ export default function Leaderboard() {
         <Tabs defaultValue="contest" className="space-y-6">
           <TabsList className="bg-slate-800/50 border border-slate-700 grid w-full grid-cols-2">
             <TabsTrigger value="contest" className="data-[state=active]:bg-green-600">
-              Contest Leaderboard
+              Challenge Leaderboard
             </TabsTrigger>
             <TabsTrigger value="global" className="data-[state=active]:bg-green-600">
               Global Rankings
@@ -110,21 +110,21 @@ export default function Leaderboard() {
           <TabsContent value="contest" className="space-y-6">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle className="text-white">Search Contest</CardTitle>
+                <CardTitle className="text-white">Search Challenge</CardTitle>
                 <CardDescription className="text-slate-400">
-                  Enter a contest ID to view its leaderboard
+                  Enter a challenge ID to view its leaderboard
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex gap-4">
                   <div className="flex-1">
                     <Label htmlFor="contestId" className="text-slate-300 mb-2 block">
-                      Contest ID
+                      Challenge ID
                     </Label>
                     <Input
                       id="contestId"
                       type="number"
-                      placeholder="Enter contest ID"
+                      placeholder="Enter challenge ID"
                       value={contestId}
                       onChange={(e) => setContestId(e.target.value)}
                       className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500"
@@ -207,7 +207,7 @@ export default function Leaderboard() {
               <Card className="bg-slate-800/50 border-slate-700">
                 <CardContent className="py-12 text-center">
                   <Trophy className="h-12 w-12 text-slate-600 mx-auto mb-4" />
-                  <p className="text-slate-400">No leaderboard data found for this contest</p>
+                  <p className="text-slate-400">No leaderboard data found for this challenge</p>
                 </CardContent>
               </Card>
             ) : null}

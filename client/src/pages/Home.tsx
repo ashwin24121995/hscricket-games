@@ -194,7 +194,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Social Casino Game Explanation Section */}
+      {/* Educational Platform Explanation Section */}
       <section className="bg-gradient-to-br from-green-50 via-white to-blue-50 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
@@ -202,14 +202,14 @@ export default function Home() {
               {/* Content */}
               <div>
                 <div className="inline-block bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
-                  🎰 Social Casino Game
+                  📚 Educational Platform
                 </div>
                 <h3 className="text-4xl font-bold mb-6 text-gray-800">
-                  What is a Social Casino Game?
+                  What Makes Us Educational?
                 </h3>
                 <div className="space-y-4 text-gray-600 text-lg">
                   <p>
-                    <strong className="text-gray-800">HS Cricket</strong> is classified as a <strong className="text-purple-600">Social Casino Game</strong> - a free-to-play fantasy cricket platform designed purely for entertainment and educational purposes.
+                    <strong className="text-gray-800">HS Cricket</strong> is a <strong className="text-purple-600">free educational platform</strong> designed to help cricket enthusiasts learn strategy, team management, and improve their understanding of the game.
                   </p>
                   
                   <div className="bg-white rounded-xl p-6 shadow-md border-l-4 border-green-500">
@@ -253,8 +253,8 @@ export default function Home() {
               {/* Image */}
               <div>
                 <img 
-                  src="/social-casino-game.png" 
-                  alt="Social Casino Game Concept" 
+                  src="/educational-platform.png" 
+                  alt="Educational Platform Concept" 
                   className="w-full h-auto rounded-2xl shadow-2xl"
                 />
               </div>

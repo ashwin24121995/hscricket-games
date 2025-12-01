@@ -11,8 +11,8 @@ interface SEOProps {
 
 export default function SEO({
   title = "HS Cricket - Fantasy Cricket Platform",
-  description = "India's premier free-to-play fantasy cricket platform. Create your dream team, join contests, and compete with cricket enthusiasts. 100% free, no real money involved.",
-  keywords = "fantasy cricket, free cricket game, cricket contest, fantasy sports, cricket team builder, social casino game",
+  description = "India's premier free educational fantasy cricket platform. Create your dream team, join challenges, and learn with cricket enthusiasts. 100% free educational platform.",
+  keywords = "fantasy cricket, free cricket game, cricket challenge, fantasy sports, cricket team builder, educational platform, cricket strategy",
   canonicalUrl = "https://hscricket.com",
   ogImage = "https://hscricket.com/og-image.png",
   structuredData = [],

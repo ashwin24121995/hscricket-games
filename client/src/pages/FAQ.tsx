@@ -11,11 +11,11 @@ export default function FAQ() {
       questions: [
         {
           q: "Is HS Cricket really free to play?",
-          a: "Yes! HS Cricket is 100% free to play. There are no hidden charges, premium tiers, or pay-to-win mechanics. Everyone plays on equal footing."
+          a: "Yes! HS Cricket is 100% free to play. There are no hidden charges, premium tiers, or paid advantages. Everyone plays on equal footing."
         },
         {
           q: "Do I need to deposit money to play?",
-          a: "No. HS Cricket does not involve any real money. You never need to deposit, pay, or spend money to play or win."
+          a: "No. HS Cricket does not involve any real money. You never need to deposit, pay, or spend money to play."
         },
         {
           q: "How do I create an account?",
@@ -60,19 +60,19 @@ export default function FAQ() {
       color: "from-yellow-500 to-yellow-600",
       questions: [
         {
-          q: "What can I win?",
-          a: "You earn glory, leaderboard rankings, and bragging rights! Since we're a free-to-play platform, we don't offer real money or physical prizes."
+          q: "What can I achieve?",
+          a: "You can earn leaderboard rankings, improve your cricket knowledge, and compete with other enthusiasts! Since we're a free educational platform, we focus on learning and skill development."
         },
         {
-          q: "How do contests work?",
-          a: "Join free contests with your team. Your team earns points based on player performance. The highest-scoring teams top the leaderboard!"
+          q: "How do challenges work?",
+          a: "Join free challenges with your team. Your team earns points based on player performance. The highest-scoring teams top the leaderboard!"
         },
         {
-          q: "How many contests can I join?",
-          a: "You can join as many free contests as you like with your teams. There are no limits on participation."
+          q: "How many challenges can I join?",
+          a: "You can join as many free challenges as you like with your teams. There are no limits on participation."
         },
         {
-          q: "When are contest results announced?",
+          q: "When are challenge results announced?",
           a: "Results are updated in real-time as the match progresses. Final standings are confirmed shortly after the match ends."
         }
       ]
@@ -84,7 +84,7 @@ export default function FAQ() {
       questions: [
         {
           q: "Is HS Cricket legal?",
-          a: "Yes! As a Social Casino Game offering no real money prizes, we operate legally across India (except restricted states)."
+          a: "Yes! As a free educational platform with no monetary transactions, we operate legally across India (except restricted states)."
         },
         {
           q: "Why is it restricted in some states?",
@@ -95,8 +95,8 @@ export default function FAQ() {
           a: "Absolutely. We use industry-standard encryption and never share your personal information. See our Privacy Policy for details."
         },
         {
-          q: "What is a Social Casino Game?",
-          a: "A Social Casino Game is an entertainment platform that simulates gaming experiences without involving real money wagering or prizes. It's purely for fun and learning."
+          q: "What makes this platform educational?",
+          a: "Our platform helps you learn cricket strategy, team management, and player analysis through hands-on experience. It's designed for entertainment and skill development."
         },
         {
           q: "How do you ensure fair play?",

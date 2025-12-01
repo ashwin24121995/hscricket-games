@@ -151,7 +151,7 @@ export default function AboutUs() {
             {[
               {
                 title: "100% Free Forever",
-                description: "No hidden charges, no premium tiers, no pay-to-win mechanics. Everyone plays on equal footing.",
+                description: "No hidden charges, no premium tiers, no paid advantages. Everyone plays on equal footing.",
                 icon: "🎁"
               },
               {

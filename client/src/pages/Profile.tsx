@@ -283,15 +283,15 @@ export default function Profile() {
                   {user.contestsJoined >= 1 && (
                     <div className="text-center p-4 bg-slate-700/30 rounded-lg border-2 border-green-500">
                       <Trophy className="h-12 w-12 mx-auto mb-2 text-green-500" />
-                      <p className="font-semibold text-white">First Contest</p>
-                      <p className="text-xs text-slate-400 mt-1">Joined your first contest</p>
+                      <p className="font-semibold text-white">First Challenge</p>
+                      <p className="text-xs text-slate-400 mt-1">Joined your first challenge</p>
                     </div>
                   )}
                   {user.contestsWon >= 1 && (
                     <div className="text-center p-4 bg-slate-700/30 rounded-lg border-2 border-yellow-500">
                       <Award className="h-12 w-12 mx-auto mb-2 text-yellow-500" />
                       <p className="font-semibold text-white">First Victory</p>
-                      <p className="text-xs text-slate-400 mt-1">Won your first contest</p>
+                      <p className="text-xs text-slate-400 mt-1">Achieved first success</p>
                     </div>
                   )}
                   {user.totalPoints >= 100 && (
@@ -305,14 +305,14 @@ export default function Profile() {
                     <div className="text-center p-4 bg-slate-700/30 rounded-lg border-2 border-purple-500">
                       <TrendingUp className="h-12 w-12 mx-auto mb-2 text-purple-500" />
                       <p className="font-semibold text-white">Regular Player</p>
-                      <p className="text-xs text-slate-400 mt-1">Joined 10+ contests</p>
+                      <p className="text-xs text-slate-400 mt-1">Joined 10+ challenges</p>
                     </div>
                   )}
                   {/* Locked achievements */}
                   <div className="text-center p-4 bg-slate-700/10 rounded-lg border-2 border-slate-600 opacity-50">
                     <Trophy className="h-12 w-12 mx-auto mb-2 text-slate-500" />
                     <p className="font-semibold text-slate-400">Champion</p>
-                    <p className="text-xs text-slate-500 mt-1">Win 10 contests</p>
+                    <p className="text-xs text-slate-500 mt-1">Achieve 10 successes</p>
                   </div>
                   <div className="text-center p-4 bg-slate-700/10 rounded-lg border-2 border-slate-600 opacity-50">
                     <Award className="h-12 w-12 mx-auto mb-2 text-slate-500" />
@@ -334,7 +334,7 @@ export default function Profile() {
               <CardContent>
                 <div className="space-y-4">
                   <p className="text-slate-400 text-center py-8">
-                    Activity history coming soon! Track your contest participation, team creations, and more.
+                    Activity history coming soon! Track your challenge participation, team creations, and more.
                   </p>
                 </div>
               </CardContent>

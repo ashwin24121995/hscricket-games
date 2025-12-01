@@ -107,7 +107,7 @@ export default function Dashboard() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-medium text-slate-400 flex items-center">
                 <Users className="h-4 w-4 mr-2 text-blue-500" />
-                Contests Joined
+                Challenges Joined
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -120,7 +120,7 @@ export default function Dashboard() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-medium text-slate-400 flex items-center">
                 <Award className="h-4 w-4 mr-2 text-yellow-500" />
-                Contests Won
+                Achievements
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -133,7 +133,7 @@ export default function Dashboard() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-medium text-slate-400 flex items-center">
                 <TrendingUp className="h-4 w-4 mr-2 text-purple-500" />
-                Win Rate
+                Success Rate
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -152,7 +152,7 @@ export default function Dashboard() {
               My Teams
             </TabsTrigger>
             <TabsTrigger value="contests" className="data-[state=active]:bg-green-600">
-              Contest History
+              Challenge History
             </TabsTrigger>
             <TabsTrigger value="upcoming" className="data-[state=active]:bg-green-600">
               Upcoming Matches
@@ -233,7 +233,7 @@ export default function Dashboard() {
 
           {/* Contest History Tab */}
           <TabsContent value="contests" className="space-y-4">
-            <h2 className="text-2xl font-bold text-white">Contest History</h2>
+            <h2 className="text-2xl font-bold text-white">Challenge History</h2>
 
             {contestsLoading ? (
               <div className="flex justify-center py-12">
@@ -258,7 +258,7 @@ export default function Dashboard() {
                             </span>
                             <span className="flex items-center">
                               <Trophy className="h-4 w-4 mr-1" />
-                              {contest.prizePool} points prize
+                              {contest.prizePool} points available
                             </span>
                           </div>
                         </div>
@@ -291,7 +291,7 @@ export default function Dashboard() {
               <Alert className="bg-slate-800/50 border-slate-700">
                 <Trophy className="h-4 w-4 text-slate-400" />
                 <AlertDescription className="text-slate-300">
-                  You haven't joined any contests yet. Browse upcoming matches to join contests!
+                  You haven't joined any challenges yet. Browse upcoming matches to join challenges!
                 </AlertDescription>
               </Alert>
             )}

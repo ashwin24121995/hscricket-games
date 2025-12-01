@@ -139,7 +139,7 @@ export default function PrivacyPolicy() {
                     <h4 className="font-bold mb-2">📧 Communication</h4>
                     <ul className="space-y-1 text-sm">
                       <li>• Send account notifications</li>
-                      <li>• Provide contest updates</li>
+                      <li>• Provide challenge updates</li>
                       <li>• Share platform news and features</li>
                     </ul>
                   </div>

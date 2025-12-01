@@ -44,8 +44,8 @@ export default function FairPlayPolicy() {
                     <p className="text-sm">Everyone gets the same 100-credit budget for team creation.</p>
                   </div>
                   <div className="bg-blue-50 p-4 rounded-lg">
-                    <h4 className="font-bold mb-2">✓ Same Contest Access</h4>
-                    <p className="text-sm">All users can join any contest without restrictions.</p>
+                    <h4 className="font-bold mb-2">✓ Same Challenge Access</h4>
+                    <p className="text-sm">All users can join any challenge without restrictions.</p>
                   </div>
                 </div>
               </div>
@@ -99,15 +99,15 @@ export default function FairPlayPolicy() {
                 <div className="space-y-3">
                   <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
                     <h4 className="font-bold text-red-800 mb-1">❌ Multiple Accounts</h4>
-                    <p className="text-sm">Creating or operating multiple accounts to gain unfair advantages, circumvent restrictions, or manipulate contest outcomes.</p>
+                    <p className="text-sm">Creating or operating multiple accounts to gain unfair advantages, circumvent restrictions, or manipulate challenge outcomes.</p>
                   </div>
                   <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
                     <h4 className="font-bold text-red-800 mb-1">❌ Automation & Bots</h4>
-                    <p className="text-sm">Using automated systems, scripts, bots, or any software to access the Platform, create teams, or participate in contests.</p>
+                    <p className="text-sm">Using automated systems, scripts, bots, or any software to access the Platform, create teams, or participate in challenges.</p>
                   </div>
                   <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
                     <h4 className="font-bold text-red-800 mb-1">❌ Collusion</h4>
-                    <p className="text-sm">Coordinating with other users to manipulate contest results, share insider information, or gain unfair advantages.</p>
+                    <p className="text-sm">Coordinating with other users to manipulate challenge results, share insider information, or gain unfair advantages.</p>
                   </div>
                   <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
                     <h4 className="font-bold text-red-800 mb-1">❌ Exploitation</h4>
@@ -123,7 +123,7 @@ export default function FairPlayPolicy() {
                   </div>
                   <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
                     <h4 className="font-bold text-red-800 mb-1">❌ Manipulation</h4>
-                    <p className="text-sm">Attempting to manipulate leaderboards, contest rankings, or scoring through any deceptive means.</p>
+                    <p className="text-sm">Attempting to manipulate leaderboards, challenge rankings, or scoring through any deceptive means.</p>
                   </div>
                 </div>
               </div>
