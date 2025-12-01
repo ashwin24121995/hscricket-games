@@ -55,7 +55,7 @@ export default function FAQ() {
       ]
     },
     {
-      category: "Contests & Prizes",
+      category: "Challenges & Recognition",
       icon: Trophy,
       color: "from-yellow-500 to-yellow-600",
       questions: [

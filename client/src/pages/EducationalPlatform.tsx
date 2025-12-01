@@ -138,7 +138,7 @@ export default function EducationalPlatform() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="px-6 py-4 font-semibold">Rewards</td>
+                      <td className="px-6 py-4 font-semibold">Recognition</td>
                       <td className="px-6 py-4 text-center">
                         <Badge className="bg-green-600">Rankings & Knowledge</Badge>
                       </td>
@@ -169,7 +169,7 @@ export default function EducationalPlatform() {
                     <tr className="bg-gray-50">
                       <td className="px-6 py-4 font-semibold">Focus</td>
                       <td className="px-6 py-4 text-center">Strategy & Skill Development</td>
-                      <td className="px-6 py-4 text-center">Winning & Competition</td>
+                      <td className="px-6 py-4 text-center">Competition & Rankings</td>
                     </tr>
                   </tbody>
                 </table>

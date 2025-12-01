@@ -87,8 +87,8 @@ export default function TermsAndConditions() {
                   <p>HS Cricket is a <strong>free educational platform</strong>. The Platform does NOT involve any real money deposits, payments, or monetary transactions. All challenges are completely free to enter and participate in.</p>
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg mb-2">3.2 No Monetary Prizes</h3>
-                  <p>Participants do NOT receive any monetary rewards. Recognition is limited to leaderboard rankings, badges, glory, and bragging rights within the Platform community.</p>
+                  <h3 className="font-bold text-lg mb-2">3.2 No Financial Benefits</h3>
+                  <p>Participants do NOT receive any financial benefits or monetary compensation. Recognition is limited to leaderboard rankings, badges, glory, and bragging rights within the Platform community.</p>
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">3.3 Entertainment and Educational Purpose</h3>
