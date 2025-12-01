@@ -143,7 +143,7 @@ export default function EducationalPlatform() {
                         <Badge className="bg-green-600">Rankings & Knowledge</Badge>
                       </td>
                       <td className="px-6 py-4 text-center">
-                        <Badge variant="secondary">Cash Prizes</Badge>
+                        <Badge variant="secondary">Monetary Rewards</Badge>
                       </td>
                     </tr>
                     <tr className="bg-gray-50">

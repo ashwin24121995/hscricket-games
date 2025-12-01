@@ -78,8 +78,8 @@ export default function ContestDetails() {
               </div>
               {contest.prizePool > 0 && (
                 <div>
-                  <p className="text-sm text-gray-600">Prize Pool</p>
-                  <p className="text-2xl font-bold text-green-700">₹{contest.prizePool}</p>
+                  <p className="text-sm text-gray-600">Learning Points</p>
+                  <p className="text-2xl font-bold text-green-700">{contest.prizePool} pts</p>
                 </div>
               )}
               <div>

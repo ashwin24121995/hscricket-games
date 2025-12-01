@@ -161,7 +161,7 @@ export default function AboutUs() {
               },
               {
                 title: "Safe Environment",
-                description: "No real money gambling means no financial risk, addiction concerns, or legal gray areas.",
+                description: "No real money transactions means no financial risk, addiction concerns, or legal gray areas.",
                 icon: "🛡️"
               },
               {

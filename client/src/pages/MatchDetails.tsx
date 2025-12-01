@@ -145,9 +145,9 @@ export default function MatchDetails() {
                         <div className="flex justify-between items-center">
                           <span className="text-sm text-gray-600 flex items-center">
                             <Trophy className="h-4 w-4 mr-1" />
-                            Prize Pool
+                            Learning Points
                           </span>
-                          <span className="font-semibold text-green-600">₹{contest.prizePool}</span>
+                          <span className="font-semibold text-green-600">{contest.prizePool} pts</span>
                         </div>
                       )}
                       <div className="pt-2">

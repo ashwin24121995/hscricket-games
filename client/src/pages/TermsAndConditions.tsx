@@ -295,7 +295,7 @@ export default function TermsAndConditions() {
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">9.2 Maximum Liability</h3>
-                  <p>Our total liability to you for all claims arising from or related to these Terms or your use of the Platform shall not exceed zero rupees (₹0), as the Platform is provided free of charge.</p>
+                  <p>Our total liability to you for all claims arising from or related to these Terms or your use of the Platform shall be zero, as the Platform is provided free of charge.</p>
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-2">9.3 Basis of the Bargain</h3>
