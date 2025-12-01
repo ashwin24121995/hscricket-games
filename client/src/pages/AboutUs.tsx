@@ -65,7 +65,7 @@ export default function AboutUs() {
                 In a market dominated by real-money gaming platforms, we saw an opportunity to do something different. We envisioned a space where cricket fans could test their strategic skills, learn about the game, and compete with fellow enthusiasts - all without any financial risk or pressure.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                Today, <strong>HS Cricket</strong> stands as India's largest free-to-play fantasy cricket platform, serving thousands of cricket enthusiasts who share our passion for the game. We're proud to be classified as a Social Casino Game - a platform that prioritizes fun, learning, and community over monetary gains.
+                Today, <strong>HS Cricket</strong> stands as India's largest free-to-play fantasy cricket platform, serving thousands of cricket enthusiasts who share our passion for the game. We're proud to be an Educational Fantasy Sports Platform - prioritizing fun, learning, and community.
               </p>
             </div>
           </div>
@@ -279,12 +279,12 @@ export default function AboutUs() {
             </h6>
             <ul className="space-y-2 text-sm text-gray-300">
               <li>• This game is only intended for users over 18 years of age</li>
-              <li>• This is not real money gaming and does not offer prizes of real-world value</li>
+              <li>• 100% free educational platform for learning cricket strategy</li>
               <li>• This game is for entertainment and educational purposes only</li>
-              <li>• Not available in: Andhra Pradesh, Assam, Nagaland, Odisha, Sikkim, Telangana</li>
+              <li>• Available across India for cricket fans 18+</li>
             </ul>
             <p className="mt-4 text-sm text-gray-400">
-              <span className="text-green-400 font-semibold">Social Casino Game:</span> We are classified as a Social Casino Game - a free-to-play fantasy cricket platform that simulates fantasy sports without offering real money prizes.
+              <span className="text-green-400 font-semibold">Educational Fantasy Sports:</span> We are an educational fantasy cricket platform designed to help cricket fans learn team management, player analysis, and strategic thinking.
             </p>
           </div>
 

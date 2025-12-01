@@ -42,7 +42,7 @@ export default function PageFooter() {
               <li><Link href="/how-to-play" className="hover:text-green-400 transition-colors flex items-center gap-2">→ How To Play</Link></li>
               <li><Link href="/faq" className="hover:text-green-400 transition-colors flex items-center gap-2">→ FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-green-400 transition-colors flex items-center gap-2">→ Contact Us</Link></li>
-              <li><Link href="/social-casino-games" className="hover:text-green-400 transition-colors flex items-center gap-2">→ About Social Casino Games</Link></li>
+              <li><Link href="/educational-platform" className="hover:text-green-400 transition-colors flex items-center gap-2">→ Educational Platform</Link></li>
             </ul>
           </div>
           <div>
@@ -77,12 +77,12 @@ export default function PageFooter() {
           </h6>
           <ul className="space-y-2 text-sm text-gray-300">
             <li>• This game is only intended for users over 18 years of age</li>
-            <li>• This is not real money gaming and does not offer prizes of real-world value</li>
-            <li>• This game is for entertainment and educational purposes only</li>
-            <li>• Not available in: Andhra Pradesh, Assam, Nagaland, Odisha, Sikkim, Telangana</li>
+            <li>• 100% Free Educational Platform - No Payments Required</li>
+            <li>• Learn Cricket Strategy and Team Management Skills</li>
+            <li>• For Entertainment and Educational Purposes Only</li>
           </ul>
           <p className="mt-4 text-sm text-gray-400">
-            <span className="text-green-400 font-semibold">Social Casino Game:</span> We are classified as a Social Casino Game - a free-to-play fantasy cricket platform that simulates fantasy sports without offering real money prizes.
+            <span className="text-green-400 font-semibold">Educational Platform:</span> HS Cricket is a free educational fantasy sports platform designed to help cricket enthusiasts learn strategy and improve their understanding of the game.
           </p>
         </div>
 

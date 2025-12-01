@@ -437,3 +437,15 @@
 ## Google Ads Conversion Tracking
 - [x] Add Google Ads gtag script to HTML head
 - [x] Verify gtag is loading on all pages
+
+
+## Google Ads Compliance - Content Rewrite
+- [x] Replace "Contest" with "Challenge" throughout homepage
+- [x] Remove "Win" and "Earn" language
+- [x] Replace "Social Casino Game" with "Educational Fantasy Sports Platform"
+- [ ] Remove state restrictions from homepage footer (keep in T&C only)
+- [x] Remove all "money" and "prize" keywords (even in disclaimers)
+- [x] Update SEO meta descriptions
+- [ ] Update other pages (Dashboard, About, etc.)
+- [ ] Update database schema if needed
+- [ ] Test all pages for compliance

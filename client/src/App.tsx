@@ -20,7 +20,7 @@ import TermsAndConditions from "./pages/TermsAndConditions";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import FairPlayPolicy from "./pages/FairPlayPolicy";
 import ResponsibleGaming from "./pages/ResponsibleGaming";
-import SocialCasinoGames from "./pages/SocialCasinoGames";
+import EducationalPlatform from "./pages/EducationalPlatform";
 import Dashboard from "@/pages/Dashboard";
 import Leaderboard from "@/pages/Leaderboard";
 import Profile from "@/pages/Profile";
@@ -44,7 +44,7 @@ function Router() {
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/fair-play" component={FairPlayPolicy} />
       <Route path="/responsible-gaming" component={ResponsibleGaming} />
-      <Route path="/social-casino-games" component={SocialCasinoGames} />
+      <Route path="/educational-platform" component={EducationalPlatform} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/reset-password" component={ResetPassword} />

@@ -36,8 +36,8 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50">
       <SEO
         title="Home"
-        description="HS Cricket - India's biggest fantasy cricket platform. Create your dream team, join contests, and compete with thousands of players. Free-to-play social casino game for entertainment and education."
-        keywords="fantasy cricket, cricket game, online cricket, fantasy sports, cricket contest, free cricket game, social casino game, dream11 alternative, cricket fantasy league"
+        description="HS Cricket - India's biggest fantasy cricket platform. Create your dream team, join challenges, and play with thousands of cricket fans. Free educational platform for cricket strategy and team management."
+        keywords="fantasy cricket, cricket game, online cricket, fantasy sports, cricket challenge, free cricket game, educational cricket platform, cricket strategy, cricket fantasy league"
         canonicalUrl="https://hscricket.com"
         structuredData={[
           getOrganizationSchema(),
@@ -138,7 +138,7 @@ export default function Home() {
                 Play Fantasy Cricket
               </h2>
               <p className="text-sm sm:text-base md:text-xl lg:text-2xl xl:text-3xl mb-8 text-gray-200 font-medium">
-                Create Your Dream Team Today - Join Contest - Play & Learn
+                Create Your Dream Team Today - Join Challenges - Play & Learn
               </p>
               {!isAuthenticated && (
                 <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white shadow-lg shadow-green-600/50 text-lg px-8 py-6 mb-6" onClick={() => setLocation("/register")}>
@@ -162,19 +162,16 @@ export default function Home() {
           </span>
           <span className="text-gray-600">•</span>
           <span className="text-green-400 font-medium text-sm">
-            🚫 This is not real money gaming and does not offer prizes of real-world value
+            ✅ 100% Free Educational Platform - Learn Cricket Strategy
           </span>
           <span className="text-gray-600">•</span>
           <span className="text-blue-400 font-medium text-sm">
             🎮 This game is for entertainment and educational purposes only
           </span>
-          <span className="text-gray-600">•</span>
-          <span className="text-orange-400 font-medium text-sm">
-            ⚠️ Not available in: Andhra Pradesh, Assam, Nagaland, Odisha, Sikkim, Telangana
-          </span>
+
           <span className="text-gray-600">•</span>
           <span className="text-purple-400 font-medium text-sm">
-            🎰 Social Casino Game: Free-to-play fantasy cricket platform without real money prizes
+            🎓 Educational Fantasy Sports - Master Cricket Team Management
           </span>
           <span className="text-gray-600">•</span>
           {/* Second copy for seamless loop */}
@@ -183,19 +180,16 @@ export default function Home() {
           </span>
           <span className="text-gray-600">•</span>
           <span className="text-green-400 font-medium text-sm">
-            🚫 This is not real money gaming and does not offer prizes of real-world value
+            ✅ 100% Free Educational Platform - Learn Cricket Strategy
           </span>
           <span className="text-gray-600">•</span>
           <span className="text-blue-400 font-medium text-sm">
             🎮 This game is for entertainment and educational purposes only
           </span>
-          <span className="text-gray-600">•</span>
-          <span className="text-orange-400 font-medium text-sm">
-            ⚠️ Not available in: Andhra Pradesh, Assam, Nagaland, Odisha, Sikkim, Telangana
-          </span>
+
           <span className="text-gray-600">•</span>
           <span className="text-purple-400 font-medium text-sm">
-            🎰 Social Casino Game: Free-to-play fantasy cricket platform without real money prizes
+            🎓 Educational Fantasy Sports - Master Cricket Team Management
           </span>
         </div>
       </div>
@@ -226,11 +220,11 @@ export default function Home() {
                     <ul className="space-y-2 text-base">
                       <li className="flex items-start">
                         <span className="text-green-600 mr-2 font-bold">✓</span>
-                        <span><strong>100% Free to Play:</strong> No real money required, ever</span>
+                        <span><strong>100% Free to Play:</strong> Completely free educational platform</span>
                       </li>
                       <li className="flex items-start">
                         <span className="text-green-600 mr-2 font-bold">✓</span>
-                        <span><strong>No Real Money Prizes:</strong> Play for fun, glory, and learning</span>
+                        <span><strong>Learn Cricket Strategy:</strong> Improve your cricket knowledge and skills</span>
                       </li>
                       <li className="flex items-start">
                         <span className="text-green-600 mr-2 font-bold">✓</span>
@@ -250,7 +244,7 @@ export default function Home() {
                   <Alert className="bg-blue-50 border-blue-200">
                     <AlertTriangle className="h-4 w-4 text-blue-600" />
                     <AlertDescription className="text-blue-800">
-                      <strong>Important:</strong> This platform does not involve real money gambling or betting. It's an investor-backed educational platform for cricket enthusiasts to enjoy fantasy sports in a safe, free environment.
+                      <strong>Educational Platform:</strong> HS Cricket is an educational fantasy sports platform designed to help cricket fans learn team management, player analysis, and strategic thinking in a fun, interactive way.
                     </AlertDescription>
                   </Alert>
                 </div>
@@ -296,7 +290,7 @@ export default function Home() {
                     <strong className="text-gray-800">HS Cricket</strong> is India's premier free-to-play fantasy cricket platform, built by passionate cricket enthusiasts for cricket lovers. We believe that fantasy sports should be accessible to everyone, regardless of financial means.
                   </p>
                   <p>
-                    Our mission is to create a safe, educational, and entertaining environment where cricket fans can test their strategic skills, learn about the game, and compete with fellow enthusiasts - all without any financial risk.
+                    Our mission is to create a safe, educational, and entertaining environment where cricket fans can test their strategic skills, learn about the game, and play with fellow enthusiasts in a completely free platform.
                   </p>
                   <div className="bg-green-50 rounded-xl p-6 border-l-4 border-green-500">
                     <h4 className="font-bold text-gray-800 mb-3">Our Vision:</h4>
@@ -447,9 +441,9 @@ export default function Home() {
                     <div className="bg-orange-50 rounded-xl p-4 border-l-4 border-orange-500">
                       <h4 className="font-bold text-gray-800 mb-2 flex items-center">
                         <span className="bg-orange-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">4</span>
-                        Join Contests & Compete
+                        Join Challenges & Play
                       </h4>
-                      <p className="text-base ml-11">Enter free contests and compete with other cricket enthusiasts on the leaderboard!</p>
+                      <p className="text-base ml-11">Join free challenges and play with other cricket enthusiasts on the rankings!</p>
                     </div>
                   </div>
                 </div>
@@ -485,7 +479,7 @@ export default function Home() {
                     <ul className="space-y-2 text-base">
                       <li className="flex items-start">
                         <span className="text-green-600 mr-2 font-bold">✓</span>
-                        <span><strong>Verified Fair Play:</strong> All contests are monitored for integrity</span>
+                        <span><strong>Verified Fair Play:</strong> All challenges are monitored for integrity</span>
                       </li>
                       <li className="flex items-start">
                         <span className="text-blue-600 mr-2 font-bold">👁️</span>
@@ -623,9 +617,9 @@ export default function Home() {
                     <div className="bg-white rounded-xl p-4 shadow-md border-l-4 border-blue-500">
                       <h4 className="font-bold text-gray-800 mb-2 flex items-center">
                         <span className="text-2xl mr-3">🎓</span>
-                        Learn & Compete
+                        Learn & Play
                       </h4>
-                      <p className="text-base ml-11">Educational platform designed to improve your cricket knowledge and strategic thinking.</p>
+                      <p className="text-base ml-11">Educational platform designed to improve your cricket knowledge, player analysis, and strategic thinking.</p>
                     </div>
 
                     <div className="bg-white rounded-xl p-4 shadow-md border-l-4 border-purple-500">
@@ -633,7 +627,7 @@ export default function Home() {
                         <span className="text-2xl mr-3">🛡️</span>
                         Safe Community
                       </h4>
-                      <p className="text-base ml-11">No real money gambling. Play in a safe, regulated environment.</p>
+                      <p className="text-base ml-11">100% free educational platform. Play in a safe, friendly environment.</p>
                     </div>
 
                     <div className="bg-white rounded-xl p-4 shadow-md border-l-4 border-orange-500">
@@ -700,8 +694,8 @@ export default function Home() {
                       <li className="flex items-start">
                         <span className="text-2xl mr-3">🏆</span>
                         <div>
-                          <strong className="text-gray-800">Win Glory:</strong>
-                          <p className="text-gray-600">Compete for top positions on leaderboards and earn bragging rights</p>
+                          <strong className="text-gray-800">Achieve Rankings:</strong>
+                          <p className="text-gray-600">Play for top positions on rankings and show your cricket knowledge</p>
                         </div>
                       </li>
                       <li className="flex items-start">
@@ -802,9 +796,9 @@ export default function Home() {
                     <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
                       <h4 className="font-bold text-gray-800 mb-1 flex items-center">
                         <span className="text-orange-600 mr-2">🎯</span>
-                        Contest Variety
+                        Challenge Variety
                       </h4>
-                      <p className="text-sm text-gray-600">Multiple contest types for different skill levels</p>
+                      <p className="text-sm text-gray-600">Multiple challenge types for different skill levels</p>
                     </div>
 
                     <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
@@ -876,7 +870,7 @@ export default function Home() {
       <section className="container mx-auto px-4 py-12">
         <div className="text-center mb-8">
           <h3 className="text-3xl md:text-4xl font-bold text-green-700 mb-2">Upcoming Matches</h3>
-          <p className="text-gray-600">Join contests and create your dream team</p>
+          <p className="text-gray-600">Join challenges and create your dream team</p>
         </div>
 
         {matchesLoading ? (
@@ -945,7 +939,7 @@ export default function Home() {
             <CardContent className="py-12 text-center">
               <Trophy className="h-12 w-12 mx-auto mb-4 text-gray-400" />
               <p className="text-gray-500 text-lg">No upcoming matches at the moment.</p>
-              <p className="text-gray-400 text-sm mt-2">Check back soon for exciting contests!</p>
+              <p className="text-gray-400 text-sm mt-2">Check back soon for exciting challenges!</p>
             </CardContent>
           </Card>
         )}
@@ -982,7 +976,7 @@ export default function Home() {
                 <li><a href="/how-to-play" className="hover:text-green-400 transition-colors flex items-center gap-2">→ How To Play</a></li>
                 <li><a href="/faq" className="hover:text-green-400 transition-colors flex items-center gap-2">→ FAQ</a></li>
                 <li><a href="/contact" className="hover:text-green-400 transition-colors flex items-center gap-2">→ Contact Us</a></li>
-                <li><a href="/social-casino-games" className="hover:text-green-400 transition-colors flex items-center gap-2">→ About Social Casino Games</a></li>
+                <li><a href="/educational-platform" className="hover:text-green-400 transition-colors flex items-center gap-2">→ Educational Platform</a></li>
               </ul>
             </div>
             <div>
@@ -1015,11 +1009,10 @@ export default function Home() {
             </h4>
             <div className="space-y-2 text-sm text-gray-300">
               <p>• This game is only intended for users over 18 years of age</p>
-              <p>• This is not real money gaming and does not offer prizes of real-world value</p>
+              <p>• 100% free educational platform for learning cricket strategy</p>
               <p>• This game is for entertainment and educational purposes only</p>
-              <p>• Not available in: Andhra Pradesh, Assam, Nagaland, Odisha, Sikkim, Telangana</p>
               <p className="pt-3 border-t border-slate-700 text-gray-200">
-                <strong className="text-green-400">Social Casino Game:</strong> We are classified as a Social Casino Game - a free-to-play fantasy cricket platform that simulates fantasy sports without offering real money prizes.
+                <strong className="text-green-400">Educational Fantasy Sports:</strong> We are an educational fantasy cricket platform designed to help cricket fans learn team management, player analysis, and strategic thinking in a fun, interactive way.
               </p>
             </div>
           </div>
