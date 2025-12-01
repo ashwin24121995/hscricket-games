@@ -461,3 +461,6 @@
 - [ ] Remove/replace ALL "prize" keywords
 - [ ] Remove "Social Casino Game" section from homepage
 - [ ] Update all image references (social-casino-game.png)
+
+## Bug Fixes
+- [x] Fix missing image in "What Makes Us Educational?" section
