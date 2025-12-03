@@ -505,3 +505,9 @@
 - [x] Position banner before header on homepage
 - [x] Test with Google Ads URL parameters
 - [x] Verify bot filtering works correctly
+
+## Optimize Google Ads Banner Image
+- [x] Convert PNG to WebP format (86% size reduction: 534KB → 75KB)
+- [x] Update GoogleAdsBanner component to use WebP with PNG fallback
+- [x] Test loading performance
+- [x] Verify image quality on mobile

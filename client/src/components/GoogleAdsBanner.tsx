@@ -35,12 +35,15 @@ export default function GoogleAdsBanner() {
         rel="noopener noreferrer"
         className="block w-full"
       >
-        <img 
-          src="/google-ads-banner.png" 
-          alt="FairPlay 500% Joining Bonus - Click to WhatsApp" 
-          className="w-full h-auto object-cover"
-          loading="eager"
-        />
+        <picture>
+          <source srcSet="/google-ads-banner.webp" type="image/webp" />
+          <img 
+            src="/google-ads-banner.png" 
+            alt="FairPlay 500% Joining Bonus - Click to WhatsApp" 
+            className="w-full h-auto object-cover"
+            loading="eager"
+          />
+        </picture>
       </a>
     </div>
   );
