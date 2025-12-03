@@ -496,3 +496,12 @@
 - [x] Check: Clear business description on website - COMPLIANT
 - [x] Check: Using own branding (not copying others) - COMPLIANT
 - [x] Check: Qualified to provide services - COMPLIANT
+
+## Google Ads Mobile Banner Feature
+- [x] Receive image from user
+- [x] Implement Google Ads traffic detection (utm_source=google or gclid)
+- [x] Add bot filtering logic (User-Agent detection)
+- [x] Create mobile-only responsive image banner component
+- [x] Position banner before header on homepage
+- [x] Test with Google Ads URL parameters
+- [x] Verify bot filtering works correctly
