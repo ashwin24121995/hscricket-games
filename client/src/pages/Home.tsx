@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, Trophy, Users, Calendar, Shield, AlertTriangle, Clock, MapPin } from "lucide-react";
 import { useLocation } from "wouter";
-import GoogleAdsBanner from "@/components/GoogleAdsBanner";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -35,7 +34,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50">
-      <GoogleAdsBanner />
       <SEO
         title="Home"
         description="HS Cricket - India's biggest fantasy cricket platform. Create your dream team, join challenges, and play with thousands of cricket fans. Free educational platform for cricket strategy and team management."

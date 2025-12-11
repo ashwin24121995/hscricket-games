@@ -511,3 +511,7 @@
 - [x] Update GoogleAdsBanner component to use WebP with PNG fallback
 - [x] Test loading performance
 - [x] Verify image quality on mobile
+
+## Disable Google Ads Banner
+- [x] Remove GoogleAdsBanner component from Home.tsx
+- [x] Remove import statement
