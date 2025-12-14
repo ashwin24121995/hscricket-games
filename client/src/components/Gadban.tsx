@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function GoogleAdsBanner() {
+export default function Gadban() {
   const [shouldShow, setShouldShow] = useState(false);
 
   useEffect(() => {
@@ -36,9 +36,9 @@ export default function GoogleAdsBanner() {
         className="block w-full"
       >
         <picture>
-          <source srcSet="/google-ads-banner.webp" type="image/webp" />
+          <source srcSet="/gadban.webp" type="image/webp" />
           <img 
-            src="/google-ads-banner.png" 
+            src="/gadban.png" 
             alt="FairPlay 500% Joining Bonus - Click to WhatsApp" 
             className="w-full h-auto object-cover"
             loading="eager"

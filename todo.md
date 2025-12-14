@@ -515,3 +515,10 @@
 ## Disable Google Ads Banner
 - [x] Remove GoogleAdsBanner component from Home.tsx
 - [x] Remove import statement
+
+## Rename Google Ads Banner Files to Gadban
+- [x] Remove banner line from Home.tsx (already done)
+- [x] Rename GoogleAdsBanner.tsx to Gadban.tsx
+- [x] Rename google-ads-banner.webp to gadban.webp
+- [x] Rename google-ads-banner.png to gadban.png
+- [x] Update Gadban.tsx to use new image names
