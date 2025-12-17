@@ -13,15 +13,17 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   // Fetch live cricket matches from Cricbuzz API with auto-refresh every 5 minutes
-  const { data: currentMatches, isLoading: currentLoading } = trpc.cricket.getCurrentMatches.useQuery(undefined, {
+  const { data: currentMatches, isLoading: currentLoading, error: currentError } = trpc.cricket.getCurrentMatches.useQuery(undefined, {
     refetchInterval: 300000, // Refresh every 5 minutes for live scores
     refetchOnWindowFocus: true, // Refresh when user returns to tab
+    retry: 1, // Only retry once to avoid hitting rate limits
   });
   
 
-  const { data: upcomingMatches, isLoading: upcomingLoading } = trpc.cricket.getUpcomingMatches.useQuery(undefined, {
+  const { data: upcomingMatches, isLoading: upcomingLoading, error: upcomingError } = trpc.cricket.getUpcomingMatches.useQuery(undefined, {
     refetchInterval: 300000, // Refresh every 5 minutes (upcoming matches don't change as often)
     refetchOnWindowFocus: true,
+    retry: 1, // Only retry once to avoid hitting rate limits
   });
 
   const logoutMutation = trpc.auth.logout.useMutation({
@@ -842,7 +844,14 @@ export default function Home() {
           <p className="text-gray-600">Live and today's matches - Join now!</p>
         </div>
 
-        {currentLoading ? (
+        {currentError ? (
+          <Alert className="border-yellow-200 bg-yellow-50">
+            <AlertTriangle className="h-4 w-4 text-yellow-600" />
+            <AlertDescription className="text-yellow-800">
+              Unable to load live matches. Our system will automatically retry in a few minutes. This may be due to temporary API limits.
+            </AlertDescription>
+          </Alert>
+        ) : currentLoading ? (
           <div className="flex justify-center py-12">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
           </div>
@@ -928,7 +937,14 @@ export default function Home() {
           <p className="text-gray-600">Schedule your dream team for future matches</p>
         </div>
 
-        {upcomingLoading ? (
+        {upcomingError ? (
+          <Alert className="border-yellow-200 bg-yellow-50">
+            <AlertTriangle className="h-4 w-4 text-yellow-600" />
+            <AlertDescription className="text-yellow-800">
+              Unable to load upcoming matches. Our system will automatically retry in a few minutes. This may be due to temporary API limits.
+            </AlertDescription>
+          </Alert>
+        ) : upcomingLoading ? (
           <div className="flex justify-center py-12">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
           </div>

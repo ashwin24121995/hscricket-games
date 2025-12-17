@@ -3,8 +3,15 @@
  * Fetches live cricket match data from Cricbuzz via RapidAPI
  */
 
+import { getDb } from "./db";
+import { cricbuzzCache } from "../drizzle/schema";
+import { eq, gt } from "drizzle-orm";
+
 const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY!;
 const API_BASE_URL = "https://cricbuzz-cricket.p.rapidapi.com";
+
+// Cache duration: 5 hours (5 refreshes per day)
+const CACHE_DURATION_MS = 5 * 60 * 60 * 1000; // 5 hours in milliseconds
 
 interface CricbuzzTeam {
   teamId: number;
@@ -80,9 +87,66 @@ interface CricbuzzResponse {
 }
 
 /**
- * Fetch matches from Cricbuzz API
+ * Get data from cache or fetch from API
  */
-async function fetchCricbuzzMatches(endpoint: string): Promise<CricbuzzResponse> {
+async function getCachedOrFetch(cacheKey: string, endpoint: string): Promise<CricbuzzResponse> {
+  const db = await getDb();
+  
+  if (!db) {
+    // Fallback to direct API call if DB is unavailable
+    return fetchCricbuzzMatchesDirect(endpoint);
+  }
+
+  try {
+    // Check cache first
+    const cached = await db
+      .select()
+      .from(cricbuzzCache)
+      .where(eq(cricbuzzCache.cacheKey, cacheKey))
+      .limit(1);
+
+    const now = new Date();
+
+    // Return cached data if it exists and hasn't expired
+    if (cached.length > 0 && new Date(cached[0].expiresAt) > now) {
+      console.log(`[Cricbuzz Cache] Using cached data for ${cacheKey}`);
+      return cached[0].data as CricbuzzResponse;
+    }
+
+    // Cache miss or expired - fetch from API
+    console.log(`[Cricbuzz Cache] Cache miss/expired for ${cacheKey}, fetching from API`);
+    const data = await fetchCricbuzzMatchesDirect(endpoint);
+
+    // Store in cache
+    const expiresAt = new Date(now.getTime() + CACHE_DURATION_MS);
+    
+    if (cached.length > 0) {
+      // Update existing cache
+      await db
+        .update(cricbuzzCache)
+        .set({ data: data as any, createdAt: now, expiresAt })
+        .where(eq(cricbuzzCache.cacheKey, cacheKey));
+    } else {
+      // Insert new cache
+      await db.insert(cricbuzzCache).values({
+        cacheKey,
+        data: data as any,
+        expiresAt,
+      });
+    }
+
+    return data;
+  } catch (error) {
+    console.error(`[Cricbuzz Cache] Error:`, error);
+    // Fallback to direct API call on cache error
+    return fetchCricbuzzMatchesDirect(endpoint);
+  }
+}
+
+/**
+ * Fetch matches directly from Cricbuzz API (no caching)
+ */
+async function fetchCricbuzzMatchesDirect(endpoint: string): Promise<CricbuzzResponse> {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     headers: {
       "x-rapidapi-host": "cricbuzz-cricket.p.rapidapi.com",
@@ -101,7 +165,7 @@ async function fetchCricbuzzMatches(endpoint: string): Promise<CricbuzzResponse>
  * Get live/current matches
  */
 export async function getLiveMatches(): Promise<CricbuzzMatch[]> {
-  const data = await fetchCricbuzzMatches("/matches/v1/live");
+  const data = await getCachedOrFetch("live_matches", "/matches/v1/live");
   return extractMatches(data);
 }
 
@@ -109,7 +173,7 @@ export async function getLiveMatches(): Promise<CricbuzzMatch[]> {
  * Get upcoming matches
  */
 export async function getUpcomingMatches(): Promise<CricbuzzMatch[]> {
-  const data = await fetchCricbuzzMatches("/matches/v1/upcoming");
+  const data = await getCachedOrFetch("upcoming_matches", "/matches/v1/upcoming");
   return extractMatches(data);
 }
 
@@ -117,7 +181,7 @@ export async function getUpcomingMatches(): Promise<CricbuzzMatch[]> {
  * Get recent matches
  */
 export async function getRecentMatches(): Promise<CricbuzzMatch[]> {
-  const data = await fetchCricbuzzMatches("/matches/v1/recent");
+  const data = await getCachedOrFetch("recent_matches", "/matches/v1/recent");
   return extractMatches(data);
 }
 

@@ -556,3 +556,8 @@
 - [x] Update Upcoming Matches to show next 3 days (not just future)
 - [x] Change auto-refresh interval from 1 minute to 5 minutes for live scores
 - [ ] Add team logos to match cards (requires server-side image caching solution)
+
+## Cricbuzz API Rate Limit Fix
+- [x] Implement server-side caching for Cricbuzz API responses to reduce API calls
+- [x] Add error handling and fallback UI for 429 rate limit errors
+- [x] Test caching solution to ensure no more 429 errors

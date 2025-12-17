@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, index, unique } from "drizzle-orm/mysql-core";
+import { mysqlTable, mysqlEnum, varchar, text, int, boolean, timestamp, decimal, index, unique, json } from "drizzle-orm/mysql-core";
 import { relations } from "drizzle-orm";
 
 /**
@@ -335,3 +335,21 @@ export const notificationsRelations = relations(notifications, ({ one }) => ({
     references: [users.id],
   }),
 }));
+
+/**
+ * Cricbuzz API cache table
+ * Stores API responses to reduce rate limit issues
+ */
+export const cricbuzzCache = mysqlTable("cricbuzz_cache", {
+  id: int("id").autoincrement().primaryKey(),
+  cacheKey: varchar("cacheKey", { length: 100 }).notNull().unique(),
+  data: json("data").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+}, (table) => ({
+  cacheKeyIdx: index("cache_key_idx").on(table.cacheKey),
+  expiresAtIdx: index("expires_at_idx").on(table.expiresAt),
+}));
+
+export type CricbuzzCache = typeof cricbuzzCache.$inferSelect;
+export type InsertCricbuzzCache = typeof cricbuzzCache.$inferInsert;
