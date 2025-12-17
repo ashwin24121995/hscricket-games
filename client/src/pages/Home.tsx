@@ -14,7 +14,7 @@ export default function Home() {
 
   // Fetch live cricket matches from Cricbuzz API with auto-refresh every 5 minutes
   const { data: currentMatches, isLoading: currentLoading } = trpc.cricket.getCurrentMatches.useQuery(undefined, {
-    refetchInterval: 60000, // Refresh every 1 minute for live scores
+    refetchInterval: 300000, // Refresh every 5 minutes for live scores
     refetchOnWindowFocus: true, // Refresh when user returns to tab
   });
   

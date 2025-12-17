@@ -550,3 +550,9 @@
 - [ ] Update logic to show ALL dates (not just today/tomorrow)
 - [ ] Implement 1-minute score refresh for live matches
 - [ ] Test matches display with real-time scores
+
+## Live Cricket Match Updates
+- [x] Update Current Matches to show past 1 day + today (not just today)
+- [x] Update Upcoming Matches to show next 3 days (not just future)
+- [x] Change auto-refresh interval from 1 minute to 5 minutes for live scores
+- [ ] Add team logos to match cards (requires server-side image caching solution)

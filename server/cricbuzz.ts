@@ -161,26 +161,37 @@ export function filterMatchesByDate(
 }
 
 /**
- * Get matches for today
+ * Get matches for today and past 1 day (current matches)
  */
 export async function getTodayMatches(): Promise<CricbuzzMatch[]> {
   const liveMatches = await getLiveMatches();
-  const today = new Date();
-  return filterMatchesByDate(liveMatches, today);
+  const recentMatches = await getRecentMatches();
+  
+  // Combine live and recent matches
+  const allMatches = [...liveMatches, ...recentMatches];
+  
+  // Get current time and 1 day ago
+  const now = new Date();
+  const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  
+  // Filter matches from past 1 day to now
+  return allMatches.filter((match) => {
+    const matchDate = new Date(parseInt(match.matchInfo.startDate));
+    return matchDate >= oneDayAgo && matchDate <= now;
+  });
 }
 
 /**
- * Get matches for future dates (excluding today)
+ * Get matches for next 3 days (upcoming matches)
  */
 export async function getFutureMatches(): Promise<CricbuzzMatch[]> {
   const upcomingMatches = await getUpcomingMatches();
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const now = new Date();
+  const threeDaysLater = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
 
   return upcomingMatches.filter((match) => {
     const matchDate = new Date(parseInt(match.matchInfo.startDate));
-    matchDate.setHours(0, 0, 0, 0);
-    return matchDate > today;
+    return matchDate >= now && matchDate <= threeDaysLater;
   });
 }
 
