@@ -29,6 +29,7 @@ import {
   getTeamPlayers,
 } from "./queries/teams";
 import { getLeaderboard, updateLeaderboard } from "./queries/leaderboards";
+import { getLiveMatches, getUpcomingMatches, getTodayMatches, getFutureMatches } from "./cricbuzz";
 import { SignJWT } from "jose";
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || "your-secret-key-change-this");
@@ -438,6 +439,28 @@ export const appRouter = router({
   leaderboards: router({
     getByContest: publicProcedure.input(z.object({ contestId: z.number() })).query(async ({ input }) => {
       return await getLeaderboard(input.contestId);
+    }),
+  }),
+
+  cricket: router({
+    // Get live/current matches (today's matches)
+    getCurrentMatches: publicProcedure.query(async () => {
+      return await getTodayMatches();
+    }),
+
+    // Get upcoming matches (future dates)
+    getUpcomingMatches: publicProcedure.query(async () => {
+      return await getFutureMatches();
+    }),
+
+    // Get all live matches from API
+    getLiveMatches: publicProcedure.query(async () => {
+      return await getLiveMatches();
+    }),
+
+    // Get all upcoming matches from API
+    getAllUpcoming: publicProcedure.query(async () => {
+      return await getUpcomingMatches();
     }),
   }),
 });

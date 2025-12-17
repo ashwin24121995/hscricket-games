@@ -12,14 +12,16 @@ export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
 
-  const { data: upcomingMatches, isLoading: matchesLoading } = trpc.matches.list.useQuery({
-    status: "upcoming",
-    limit: 20,
+  // Fetch live cricket matches from Cricbuzz API with auto-refresh every 5 minutes
+  const { data: currentMatches, isLoading: currentLoading } = trpc.cricket.getCurrentMatches.useQuery(undefined, {
+    refetchInterval: 60000, // Refresh every 1 minute for live scores
+    refetchOnWindowFocus: true, // Refresh when user returns to tab
   });
+  
 
-  const { data: liveMatches } = trpc.matches.list.useQuery({
-    status: "live",
-    limit: 5,
+  const { data: upcomingMatches, isLoading: upcomingLoading } = trpc.cricket.getUpcomingMatches.useQuery(undefined, {
+    refetchInterval: 300000, // Refresh every 5 minutes (upcoming matches don't change as often)
+    refetchOnWindowFocus: true,
   });
 
   const logoutMutation = trpc.auth.logout.useMutation({
@@ -833,57 +835,109 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Live Matches */}
-      {liveMatches && liveMatches.length > 0 && (
-        <section className="container mx-auto px-4 py-8">
-          <h3 className="text-2xl font-bold mb-4 text-green-700 flex items-center">
-            <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
-            Live Matches
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {liveMatches.map((match) => (
-              <Card key={match.id} className="border-green-200 hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation(`/match/${match.id}`)}>
-                <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <CardTitle className="text-lg">{match.shortTitle || match.title}</CardTitle>
-                    <Badge className="bg-red-500">LIVE</Badge>
+      {/* Current Matches (Today) */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="text-center mb-8">
+          <h3 className="text-3xl md:text-4xl font-bold text-green-700 mb-2">Current Matches</h3>
+          <p className="text-gray-600">Live and today's matches - Join now!</p>
+        </div>
+
+        {currentLoading ? (
+          <div className="flex justify-center py-12">
+            <Loader2 className="h-8 w-8 animate-spin text-green-600" />
+          </div>
+        ) : currentMatches && currentMatches.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {currentMatches.map((match) => (
+              <Card 
+                key={match.matchInfo.matchId} 
+                className="overflow-hidden border-2 border-red-200 hover:border-red-400 hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+              >
+                {/* Stadium Background Header */}
+                <div className="relative h-32 bg-gradient-to-br from-red-600 to-red-800 overflow-hidden">
+                  <img src="/stadium-bg.png" alt="Stadium" className="w-full h-full object-cover opacity-30" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-red-500 text-white font-bold animate-pulse">
+                      {match.matchInfo.state === "Live" ? "LIVE" : "TODAY"}
+                    </Badge>
                   </div>
-                  <CardDescription>{match.venue}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="font-semibold">{match.team1}</span>
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <h4 className="text-white font-bold text-lg truncate">{match.matchInfo.matchDesc}</h4>
+                  </div>
+                </div>
+
+                <CardContent className="p-4">
+                  {/* Series Name */}
+                  <div className="text-xs text-gray-500 mb-2 truncate">{match.matchInfo.seriesName}</div>
+
+                  {/* Venue */}
+                  <div className="flex items-center text-sm text-gray-600 mb-4">
+                    <MapPin className="h-4 w-4 mr-1 text-red-600" />
+                    <span className="truncate">{match.matchInfo.venueInfo.ground}, {match.matchInfo.venueInfo.city}</span>
+                  </div>
+
+                  {/* Teams */}
+                  <div className="space-y-3 mb-4">
+                    <div className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
+                      <span className="font-semibold text-gray-800">{match.matchInfo.team1.teamSName || match.matchInfo.team1.teamName}</span>
+                      {match.matchScore?.team1Score?.inngs1 && (
+                        <span className="text-sm font-bold text-red-600">
+                          {match.matchScore.team1Score.inngs1.runs}/{match.matchScore.team1Score.inngs1.wickets}
+                        </span>
+                      )}
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="font-semibold">{match.team2}</span>
+                    <div className="text-center">
+                      <span className="inline-block bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold">VS</span>
+                    </div>
+                    <div className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
+                      <span className="font-semibold text-gray-800">{match.matchInfo.team2.teamSName || match.matchInfo.team2.teamName}</span>
+                      {match.matchScore?.team2Score?.inngs1 && (
+                        <span className="text-sm font-bold text-red-600">
+                          {match.matchScore.team2Score.inngs1.runs}/{match.matchScore.team2Score.inngs1.wickets}
+                        </span>
+                      )}
                     </div>
                   </div>
+
+                  {/* Match Status */}
+                  {match.matchInfo.status && (
+                    <div className="text-center text-sm text-gray-600 pt-3 border-t border-gray-200">
+                      {match.matchInfo.status}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <Card className="border-2 border-red-200">
+            <CardContent className="py-12 text-center">
+              <Trophy className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+              <p className="text-gray-500 text-lg">No live matches at the moment.</p>
+              <p className="text-gray-400 text-sm mt-2">Check upcoming matches below!</p>
+            </CardContent>
+          </Card>
+        )}
+      </section>
 
-      {/* Upcoming Matches */}
+      {/* Upcoming Matches (Future) */}
       <section className="container mx-auto px-4 py-12">
         <div className="text-center mb-8">
           <h3 className="text-3xl md:text-4xl font-bold text-green-700 mb-2">Upcoming Matches</h3>
-          <p className="text-gray-600">Join challenges and create your dream team</p>
+          <p className="text-gray-600">Schedule your dream team for future matches</p>
         </div>
 
-        {matchesLoading ? (
+        {upcomingLoading ? (
           <div className="flex justify-center py-12">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
           </div>
         ) : upcomingMatches && upcomingMatches.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {upcomingMatches.map((match) => (
+            {upcomingMatches.slice(0, 6).map((match) => (
               <Card 
-                key={match.id} 
+                key={match.matchInfo.matchId} 
                 className="overflow-hidden border-2 border-green-200 hover:border-green-400 hover:shadow-2xl transition-all duration-300 cursor-pointer group"
-                onClick={() => setLocation(`/match/${match.id}`)}
               >
                 {/* Stadium Background Header */}
                 <div className="relative h-32 bg-gradient-to-br from-green-600 to-green-800 overflow-hidden">
@@ -891,31 +945,34 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-500 text-white font-bold">
-                      {match.matchType.toUpperCase()}
+                      {match.matchInfo.matchFormat}
                     </Badge>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3">
-                    <h4 className="text-white font-bold text-lg truncate">{match.shortTitle || match.title}</h4>
+                    <h4 className="text-white font-bold text-lg truncate">{match.matchInfo.matchDesc}</h4>
                   </div>
                 </div>
 
                 <CardContent className="p-4">
+                  {/* Series Name */}
+                  <div className="text-xs text-gray-500 mb-2 truncate">{match.matchInfo.seriesName}</div>
+
                   {/* Venue */}
                   <div className="flex items-center text-sm text-gray-600 mb-4">
                     <MapPin className="h-4 w-4 mr-1 text-green-600" />
-                    <span className="truncate">{match.venue}</span>
+                    <span className="truncate">{match.matchInfo.venueInfo.ground}, {match.matchInfo.venueInfo.city}</span>
                   </div>
 
                   {/* Teams */}
                   <div className="space-y-3 mb-4">
                     <div className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
-                      <span className="font-semibold text-gray-800">{match.team1}</span>
+                      <span className="font-semibold text-gray-800">{match.matchInfo.team1.teamSName || match.matchInfo.team1.teamName}</span>
                     </div>
                     <div className="text-center">
                       <span className="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">VS</span>
                     </div>
                     <div className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
-                      <span className="font-semibold text-gray-800">{match.team2}</span>
+                      <span className="font-semibold text-gray-800">{match.matchInfo.team2.teamSName || match.matchInfo.team2.teamName}</span>
                     </div>
                   </div>
 
@@ -923,11 +980,11 @@ export default function Home() {
                   <div className="flex items-center justify-between pt-3 border-t border-gray-200">
                     <div className="flex items-center text-sm text-gray-600">
                       <Calendar className="h-4 w-4 mr-1 text-green-600" />
-                      <span>{new Date(match.startTime).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                      <span>{new Date(parseInt(match.matchInfo.startDate)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                     </div>
                     <div className="flex items-center text-sm text-gray-600">
                       <Clock className="h-4 w-4 mr-1 text-green-600" />
-                      <span>{new Date(match.startTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                      <span>{new Date(parseInt(match.matchInfo.startDate)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -938,8 +995,8 @@ export default function Home() {
           <Card className="border-2 border-green-200">
             <CardContent className="py-12 text-center">
               <Trophy className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-              <p className="text-gray-500 text-lg">No upcoming matches at the moment.</p>
-              <p className="text-gray-400 text-sm mt-2">Check back soon for exciting challenges!</p>
+              <p className="text-gray-500 text-lg">No upcoming matches scheduled.</p>
+              <p className="text-gray-400 text-sm mt-2">Check back soon for new fixtures!</p>
             </CardContent>
           </Card>
         )}

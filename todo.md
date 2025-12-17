@@ -522,3 +522,31 @@
 - [x] Rename google-ads-banner.webp to gadban.webp
 - [x] Rename google-ads-banner.png to gadban.png
 - [x] Update Gadban.tsx to use new image names
+
+## Live Cricket API Integration
+- [ ] Research and find free cricket API
+- [ ] Integrate API into backend
+- [ ] Create Current Matches section (today's matches)
+- [ ] Create Upcoming Matches section (future dates)
+- [ ] Implement date-based filtering
+- [ ] Add auto-refresh for real-time updates
+- [ ] Remove completed matches automatically
+- [ ] Test with real match data
+
+
+## Live Cricket API Integration
+- [x] Research free cricket APIs (CricAPI, Cricbuzz, etc.)
+- [x] Select best API and get credentials (Cricbuzz via RapidAPI)
+- [x] Validate API credentials with vitest test
+- [ ] Create backend tRPC procedures for live/upcoming matches
+- [ ] Update homepage with Current Matches section (today's matches)
+- [ ] Update homepage with Upcoming Matches section (future matches)
+- [ ] Implement date-based filtering logic
+- [ ] Add auto-refresh for real-time updates
+- [ ] Test match data display
+
+## Fix Cricket API Integration
+- [ ] Debug why matches are not displaying on homepage
+- [ ] Update logic to show ALL dates (not just today/tomorrow)
+- [ ] Implement 1-minute score refresh for live matches
+- [ ] Test matches display with real-time scores
