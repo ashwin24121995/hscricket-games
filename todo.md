@@ -561,3 +561,20 @@
 - [x] Implement server-side caching for Cricbuzz API responses to reduce API calls
 - [x] Add error handling and fallback UI for 429 rate limit errors
 - [x] Test caching solution to ensure no more 429 errors
+
+## Cricket Live Line API Integration
+- [x] Research Cricket Live Line API endpoints and data structure
+- [x] Implement Cricket Live Line API integration with caching
+- [x] Add fallback logic to use Cricbuzz if Cricket Live Line fails
+- [ ] Test dual API system and verify no more 429 errors
+
+## Remove Cricbuzz API
+- [x] Remove Cricbuzz imports from routers.ts
+- [x] Update routers to use only Cricket Live Line API
+- [ ] Update Home.tsx to handle Cricket Live Line data format
+- [ ] Test Cricket Live Line integration on website
+
+## Restore Cricbuzz API
+- [x] Restore Cricbuzz imports in routers.ts
+- [x] Remove Cricket Live Line code (not subscribed)
+- [x] Verify caching system is ready for when rate limit resets

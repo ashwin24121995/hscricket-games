@@ -453,12 +453,12 @@ export const appRouter = router({
       return await getFutureMatches();
     }),
 
-    // Get all live matches from API
+    // Get all live matches from Cricbuzz API
     getLiveMatches: publicProcedure.query(async () => {
       return await getLiveMatches();
     }),
 
-    // Get all upcoming matches from API
+    // Get all upcoming matches from Cricbuzz API
     getAllUpcoming: publicProcedure.query(async () => {
       return await getUpcomingMatches();
     }),
