@@ -622,3 +622,6 @@
 - [x] Fix filtering logic in getUpcomingMatches function
 - [x] Verify upcoming matches display correctly on homepage
 - Note: API currently has no upcoming matches in dataset (all matches are past or live)
+
+## Remove Upcoming Matches Section
+- [x] Remove Upcoming Matches section from Home.tsx
