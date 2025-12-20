@@ -578,3 +578,7 @@
 - [x] Restore Cricbuzz imports in routers.ts
 - [x] Remove Cricket Live Line code (not subscribed)
 - [x] Verify caching system is ready for when rate limit resets
+
+## Remove Match Sections from Homepage
+- [x] Remove Current Matches section from Home.tsx
+- [x] Remove Upcoming Matches section from Home.tsx
