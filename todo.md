@@ -625,3 +625,19 @@
 
 ## Remove Upcoming Matches Section
 - [x] Remove Upcoming Matches section from Home.tsx
+
+## Add Team Logos and Match Detail Page
+- [x] Add team logos to Live Matches cards using teamInfo[].img URLs (already implemented)
+- [x] Create Match Detail page component (/match/:matchId)
+- [x] Implement ball-by-ball commentary using Cricket Data API
+- [x] Add player statistics display on match detail page
+- [x] Display fantasy squad information
+- [x] Make match cards clickable with navigation to detail page
+- [x] Add MatchDetail route to App.tsx
+- [ ] Test match detail page functionality
+
+## Add Action Buttons to Live Matches Cards
+- [x] Add "View Details" button to each Live Match card
+- [x] Add "Create Team" button to each Live Match card
+- [x] Style buttons to match card design
+- [x] Test button functionality and navigation

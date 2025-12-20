@@ -10,6 +10,7 @@ import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import ResetPassword from "@/pages/ResetPassword";
 import MatchDetails from "./pages/MatchDetails";
+import MatchDetail from "./pages/MatchDetail";
 import CreateTeam from "./pages/CreateTeam";
 import ContestDetails from "./pages/ContestDetails";
 import AboutUs from "./pages/AboutUs";
@@ -54,6 +55,7 @@ function Router() {
       <Route path="/leaderboard" component={Leaderboard} />
       <Route path="/profile" component={Profile} />
       <Route path="/match/:id" component={MatchDetails} />
+      <Route path="/live-match/:id" component={MatchDetail} />
       <Route path="/create-team/:matchId" component={CreateTeam} />
       <Route path="/contest/:id" component={ContestDetails} />
       <Route path="/404" component={NotFound} />

@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, Trophy, Users, Calendar, Shield, AlertTriangle, Clock, MapPin } from "lucide-react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -865,10 +865,10 @@ export default function Home() {
           ) : currentMatches && currentMatches.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {currentMatches.filter(m => m.matchStarted && !m.matchEnded).map((match) => (
-                <Card 
-                  key={match.id} 
-                  className="overflow-hidden border-2 border-red-300 hover:border-red-500 hover:shadow-2xl transition-all duration-300 cursor-pointer group"
-                >
+                <Link key={match.id} href={`/live-match/${match.id}`}>
+                  <Card 
+                    className="overflow-hidden border-2 border-red-300 hover:border-red-500 hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                  >
                   <div className="relative h-32 bg-gradient-to-br from-red-600 to-red-800 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     <div className="absolute top-3 right-3">
@@ -930,8 +930,31 @@ export default function Home() {
                         {match.status}
                       </div>
                     )}
+
+                    <div className="flex gap-2 mt-4 pt-4 border-t border-gray-200">
+                      <Button 
+                        className="flex-1 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setLocation(`/live-match/${match.id}`);
+                        }}
+                      >
+                        View Details
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="flex-1 border-red-600 text-red-600 hover:bg-red-50 font-semibold"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setLocation(`/create-team/${match.id}`);
+                        }}
+                      >
+                        Create Team
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
+                </Link>
               ))}
             </div>
           ) : (

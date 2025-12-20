@@ -29,7 +29,7 @@ import {
   getTeamPlayers,
 } from "./queries/teams";
 import { getLeaderboard, updateLeaderboard } from "./queries/leaderboards";
-import { getLiveMatches, getUpcomingMatches, getCurrentMatches } from "./cricket-data-api";
+import { getLiveMatches, getUpcomingMatches, getCurrentMatches, getMatchInfo, getFantasySquad, getFantasyScorecard } from "./cricket-data-api";
 import { SignJWT } from "jose";
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || "your-secret-key-change-this");
@@ -457,6 +457,27 @@ export const appRouter = router({
     getUpcomingMatches: publicProcedure.query(async () => {
       return await getUpcomingMatches();
     }),
+
+    // Get detailed match information by ID
+    getMatchInfo: publicProcedure
+      .input(z.object({ matchId: z.string() }))
+      .query(async ({ input }) => {
+        return await getMatchInfo(input.matchId);
+      }),
+
+    // Get fantasy squad for a match
+    getFantasySquad: publicProcedure
+      .input(z.object({ matchId: z.string() }))
+      .query(async ({ input }) => {
+        return await getFantasySquad(input.matchId);
+      }),
+
+    // Get fantasy scorecard for a match
+    getFantasyScorecard: publicProcedure
+      .input(z.object({ matchId: z.string() }))
+      .query(async ({ input }) => {
+        return await getFantasyScorecard(input.matchId);
+      }),
   }),
 });
 
