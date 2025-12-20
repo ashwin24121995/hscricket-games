@@ -353,3 +353,18 @@ export const cricbuzzCache = mysqlTable("cricbuzz_cache", {
 
 export type CricbuzzCache = typeof cricbuzzCache.$inferSelect;
 export type InsertCricbuzzCache = typeof cricbuzzCache.$inferInsert;
+
+/**
+ * Cricket Data API cache table
+ * Stores API responses to reduce rate limit issues
+ */
+export const cricketDataCache = mysqlTable("cricket_data_cache", {
+  id: int("id").autoincrement().primaryKey(),
+  cacheKey: varchar("cacheKey", { length: 100 }).notNull().unique(),
+  data: text("data").notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+});
+
+export type CricketDataCache = typeof cricketDataCache.$inferSelect;

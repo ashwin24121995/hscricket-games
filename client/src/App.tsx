@@ -24,6 +24,7 @@ import EducationalPlatform from "./pages/EducationalPlatform";
 import Dashboard from "@/pages/Dashboard";
 import Leaderboard from "@/pages/Leaderboard";
 import Profile from "@/pages/Profile";
+import Matches from "@/pages/Matches";
 
 function Router() {
   const [location] = useLocation();
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/reset-password" component={ResetPassword} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/matches" component={Matches} />
       <Route path="/leaderboard" component={Leaderboard} />
       <Route path="/profile" component={Profile} />
       <Route path="/match/:id" component={MatchDetails} />

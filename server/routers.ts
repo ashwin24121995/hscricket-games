@@ -29,7 +29,7 @@ import {
   getTeamPlayers,
 } from "./queries/teams";
 import { getLeaderboard, updateLeaderboard } from "./queries/leaderboards";
-import { getLiveMatches, getUpcomingMatches, getTodayMatches, getFutureMatches } from "./cricbuzz";
+import { getLiveMatches, getUpcomingMatches, getCurrentMatches } from "./cricket-data-api";
 import { SignJWT } from "jose";
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || "your-secret-key-change-this");
@@ -443,23 +443,18 @@ export const appRouter = router({
   }),
 
   cricket: router({
-    // Get live/current matches (today's matches)
+    // Get all current matches (live + upcoming, excludes completed)
     getCurrentMatches: publicProcedure.query(async () => {
-      return await getTodayMatches();
+      return await getCurrentMatches();
     }),
 
-    // Get upcoming matches (future dates)
-    getUpcomingMatches: publicProcedure.query(async () => {
-      return await getFutureMatches();
-    }),
-
-    // Get all live matches from Cricbuzz API
+    // Get only live matches (started but not ended)
     getLiveMatches: publicProcedure.query(async () => {
       return await getLiveMatches();
     }),
 
-    // Get all upcoming matches from Cricbuzz API
-    getAllUpcoming: publicProcedure.query(async () => {
+    // Get only upcoming matches (not started yet)
+    getUpcomingMatches: publicProcedure.query(async () => {
       return await getUpcomingMatches();
     }),
   }),

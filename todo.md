@@ -582,3 +582,21 @@
 ## Remove Match Sections from Homepage
 - [x] Remove Current Matches section from Home.tsx
 - [x] Remove Upcoming Matches section from Home.tsx
+
+## Cricket Data API Integration (cricketdata.org)
+- [x] Log in to Cricket Data API portal and study documentation
+- [x] Identify all required and optional API keys and endpoints
+- [x] Implement Cricket Data API integration replacing Cricbuzz
+- [x] Add proper match state handling (upcoming/live/completed)
+- [x] Implement real-time data refresh with appropriate caching
+- [x] Create dynamic /matches page with live/upcoming filtering
+- [ ] Ensure completed matches are removed from display
+- [ ] Test all match states and real-time updates
+
+## Match Display UI Improvements
+- [x] Display team flags/logos in match cards
+- [x] Design proper match cards with all match information
+- [x] Add live badge and status indicators
+- [x] Show match scores in readable format
+- [x] Add venue and date/time display
+- [x] Implement 30-second auto-refresh for live matches

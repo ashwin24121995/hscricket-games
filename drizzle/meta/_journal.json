@@ -22,6 +22,13 @@
       "when": 1765976655637,
       "tag": "0002_abnormal_shadow_king",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1766267409161,
+      "tag": "0003_clear_ted_forrester",
+      "breakpoints": true
     }
   ]
 }

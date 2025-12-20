@@ -59,6 +59,9 @@ export default function Home() {
                 <img src="/logo-hero.png" alt="HS Cricket" className="h-16 sm:h-20 md:h-24 lg:h-29" />
               </div>
               <nav className="flex items-center space-x-2 sm:space-x-4">
+                <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10 text-xs sm:text-sm px-2 sm:px-4" onClick={() => setLocation("/matches")}>
+                  🏏 Matches
+                </Button>
                 {isAuthenticated ? (
                   <>
                     <span className="text-xs sm:text-sm text-white/80 hidden md:inline">Welcome, {user?.username}!</span>
