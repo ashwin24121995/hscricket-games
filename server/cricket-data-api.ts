@@ -167,11 +167,54 @@ export async function getLiveMatches(): Promise<CricketMatch[]> {
 }
 
 /**
- * Get only upcoming matches (not started yet)
+ * Get all matches from /matches endpoint (includes past, present, future)
+ */
+export async function getAllMatches(): Promise<CricketMatch[]> {
+  try {
+    const matches = await fetchWithCache<CricketMatch[]>(
+      "matches",
+      "all_matches",
+      { offset: "0" }
+    );
+    
+    console.log(`[Cricket Data API] Found ${matches.length} total matches from /matches endpoint`);
+    
+    return matches;
+  } catch (error) {
+    console.error("[Cricket Data API] Error fetching all matches:", error);
+    throw error;
+  }
+}
+
+/**
+ * Get only upcoming matches (date is in the future)
+ * Note: API sometimes marks future matches as started/ended, so we filter by date only
  */
 export async function getUpcomingMatches(): Promise<CricketMatch[]> {
-  const matches = await getCurrentMatches();
-  return matches.filter(match => !match.matchStarted && !match.matchEnded);
+  try {
+    const allMatches = await getAllMatches();
+    const now = new Date();
+    
+    const upcomingMatches = allMatches.filter(match => {
+      // Parse match date/time
+      const matchDateTime = new Date(match.dateTimeGMT);
+      
+      // Match must be in the future (at least 1 hour from now)
+      return matchDateTime.getTime() > now.getTime() + (60 * 60 * 1000);
+    });
+    
+    // Sort by date ascending (earliest first)
+    upcomingMatches.sort((a, b) => {
+      return new Date(a.dateTimeGMT).getTime() - new Date(b.dateTimeGMT).getTime();
+    });
+    
+    console.log(`[Cricket Data API] Found ${upcomingMatches.length} upcoming matches (filtered by future date only)`);
+    
+    return upcomingMatches;
+  } catch (error) {
+    console.error("[Cricket Data API] Error fetching upcoming matches:", error);
+    throw error;
+  }
 }
 
 /**

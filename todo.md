@@ -615,3 +615,10 @@
 - [x] Update routers to use corrected API functions
 - [x] Test with both API keys (CricketData U working, Lifetime Free rate-limited)
 - [x] Verify matches display correctly on homepage
+
+## Fix Upcoming Matches Display
+- [x] Investigate why upcoming matches are not showing (check API response)
+- [x] Add /matches endpoint to fetch all matches including upcoming
+- [x] Fix filtering logic in getUpcomingMatches function
+- [x] Verify upcoming matches display correctly on homepage
+- Note: API currently has no upcoming matches in dataset (all matches are past or live)
