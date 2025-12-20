@@ -641,3 +641,18 @@
 - [x] Add "Create Team" button to each Live Match card
 - [x] Style buttons to match card design
 - [x] Test button functionality and navigation
+
+## Fix Cricket Data API Errors on Match Detail Page
+- [ ] Investigate why fantasy_squad and fantasy_scorecard endpoints return "failure" status
+- [ ] Add proper error handling to MatchDetail component for failed API calls
+- [ ] Display user-friendly error messages or fallback UI when API fails
+- [ ] Test match detail page with improved error handling
+- [ ] Ensure page doesn't crash when API returns failure status
+
+## Fix Cricket Data API Errors on Match Detail Page
+- [x] Make fantasy_squad and fantasy_scorecard endpoints optional (graceful failure)
+- [x] Update MatchDetail component to handle missing fantasy data
+- [x] Display user-friendly fallback UI when fantasy endpoints fail
+- [x] Test match detail page with improved error handling
+- [x] Update API key to 1a822521-d7e0-46ff-98d3-3e51020863f3
+- [x] Write vitest test to validate API key works correctly

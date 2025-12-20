@@ -19,16 +19,24 @@ export default function MatchDetail() {
     { refetchInterval: 30000 } // Refresh every 30 seconds for live matches
   );
 
-  // Fetch fantasy squad
-  const { data: fantasySquad, isLoading: squadLoading } = trpc.cricket.getFantasySquad.useQuery(
+  // Fetch fantasy squad (optional - may not be available for all matches)
+  const { data: fantasySquad, isLoading: squadLoading, error: squadError } = trpc.cricket.getFantasySquad.useQuery(
     { matchId },
-    { enabled: !!matchInfo?.fantasyEnabled }
+    { 
+      enabled: !!matchInfo?.fantasyEnabled,
+      retry: false, // Don't retry if it fails
+      refetchOnWindowFocus: false // Don't refetch on focus
+    }
   );
 
-  // Fetch fantasy scorecard
-  const { data: scorecard, isLoading: scorecardLoading } = trpc.cricket.getFantasyScorecard.useQuery(
+  // Fetch fantasy scorecard (optional - may not be available for all matches)
+  const { data: scorecard, isLoading: scorecardLoading, error: scorecardError } = trpc.cricket.getFantasyScorecard.useQuery(
     { matchId },
-    { enabled: !!matchInfo?.matchStarted }
+    { 
+      enabled: !!matchInfo?.matchStarted,
+      retry: false, // Don't retry if it fails
+      refetchOnWindowFocus: false // Don't refetch on focus
+    }
   );
 
   if (matchLoading) {
@@ -230,6 +238,13 @@ export default function MatchDetail() {
                   <div className="flex justify-center py-8">
                     <Loader2 className="h-8 w-8 animate-spin text-green-600" />
                   </div>
+                ) : squadError ? (
+                  <Alert className="border-amber-200 bg-amber-50">
+                    <AlertTriangle className="h-4 w-4 text-amber-600" />
+                    <AlertDescription className="text-amber-800">
+                      Fantasy squad data is not available for this match. This feature may not be supported for all match types or may require a premium API subscription.
+                    </AlertDescription>
+                  </Alert>
                 ) : fantasySquad ? (
                   <div className="space-y-6">
                     {Object.entries(fantasySquad).map(([teamName, players]: [string, any]) => (
@@ -268,6 +283,13 @@ export default function MatchDetail() {
                   <div className="flex justify-center py-8">
                     <Loader2 className="h-8 w-8 animate-spin text-green-600" />
                   </div>
+                ) : scorecardError ? (
+                  <Alert className="border-amber-200 bg-amber-50">
+                    <AlertTriangle className="h-4 w-4 text-amber-600" />
+                    <AlertDescription className="text-amber-800">
+                      Fantasy scorecard data is not available for this match. This feature may not be supported for all match types or may require a premium API subscription.
+                    </AlertDescription>
+                  </Alert>
                 ) : scorecard ? (
                   <div className="space-y-4">
                     {Object.entries(scorecard).map(([category, players]: [string, any]) => (
