@@ -12,10 +12,11 @@ export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
 
-  // Fetch live cricket matches from Cricbuzz API with auto-refresh every 5 minutes
+  // Fetch live cricket matches from Cricket Data API with auto-refresh every 30 seconds
   const { data: currentMatches, isLoading: currentLoading, error: currentError } = trpc.cricket.getCurrentMatches.useQuery(undefined, {
-    refetchInterval: 300000, // Refresh every 5 minutes for live scores
+    refetchInterval: 30000, // Refresh every 30 seconds for live scores
     refetchOnWindowFocus: true, // Refresh when user returns to tab
+    refetchIntervalInBackground: true, // Keep refreshing even when tab is in background
     retry: 1, // Only retry once to avoid hitting rate limits
   });
   
@@ -837,6 +838,205 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Live Matches Section */}
+      <section className="py-16 bg-gradient-to-br from-red-50 to-orange-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              🔴 Live Matches
+            </h2>
+            <p className="text-lg text-gray-600">Real-time cricket action • Updates every 30 seconds</p>
+          </div>
+
+          {currentError ? (
+            <Alert className="border-yellow-200 bg-yellow-50 max-w-2xl mx-auto">
+              <AlertTriangle className="h-4 w-4 text-yellow-600" />
+              <AlertDescription className="text-yellow-800">
+                Unable to load live matches. The Cricket Data API may be temporarily unavailable. Will retry automatically.
+              </AlertDescription>
+            </Alert>
+          ) : currentLoading ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-12 w-12 animate-spin text-red-600" />
+            </div>
+          ) : currentMatches && currentMatches.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {currentMatches.filter(m => m.matchStarted && !m.matchEnded).map((match) => (
+                <Card 
+                  key={match.id} 
+                  className="overflow-hidden border-2 border-red-300 hover:border-red-500 hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                >
+                  <div className="relative h-32 bg-gradient-to-br from-red-600 to-red-800 overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div className="absolute top-3 right-3">
+                      <Badge className="bg-red-500 text-white font-bold animate-pulse">
+                        🔴 LIVE
+                      </Badge>
+                    </div>
+                    <div className="absolute top-3 left-3">
+                      <Badge className="bg-black/50 text-white">
+                        {match.matchType.toUpperCase()}
+                      </Badge>
+                    </div>
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <h4 className="text-white font-bold text-lg truncate">{match.name}</h4>
+                    </div>
+                  </div>
+
+                  <CardContent className="p-4">
+                    <div className="flex items-center text-sm text-gray-600 mb-4">
+                      <MapPin className="h-4 w-4 mr-1 text-red-600" />
+                      <span className="truncate">{match.venue}</span>
+                    </div>
+
+                    <div className="space-y-3 mb-4">
+                      {match.teamInfo.map((team, idx) => {
+                        const teamScore = match.score?.find(s => 
+                          s.inning.toLowerCase().includes(team.name.toLowerCase())
+                        );
+                        
+                        return (
+                          <div key={idx} className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
+                            <div className="flex items-center gap-3">
+                              {team.img && (
+                                <img 
+                                  src={team.img} 
+                                  alt={team.shortname}
+                                  className="w-8 h-8 rounded-full object-cover"
+                                  onError={(e) => {
+                                    (e.target as HTMLImageElement).style.display = 'none';
+                                  }}
+                                />
+                              )}
+                              <span className="font-semibold text-gray-800">
+                                {team.shortname || team.name}
+                              </span>
+                            </div>
+                            {teamScore && (
+                              <span className="text-sm font-bold text-red-600">
+                                {teamScore.r}/{teamScore.w} ({teamScore.o})
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {match.status && (
+                      <div className="text-center text-sm text-gray-600 pt-3 border-t border-gray-200">
+                        {match.status}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <Card className="border-2 border-red-200 max-w-2xl mx-auto">
+              <CardContent className="py-12 text-center">
+                <Trophy className="h-16 w-16 mx-auto mb-4 text-gray-400" />
+                <p className="text-gray-500 text-xl">No live matches at the moment.</p>
+                <p className="text-gray-400 mt-2">Check upcoming matches below!</p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </section>
+
+      {/* Upcoming Matches Section */}
+      <section className="py-16 bg-gradient-to-br from-green-50 to-blue-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              📅 Upcoming Matches
+            </h2>
+            <p className="text-lg text-gray-600">Schedule your fantasy teams for future matches</p>
+          </div>
+
+          {upcomingError ? (
+            <Alert className="border-yellow-200 bg-yellow-50 max-w-2xl mx-auto">
+              <AlertTriangle className="h-4 w-4 text-yellow-600" />
+              <AlertDescription className="text-yellow-800">
+                Unable to load upcoming matches. Please try again later.
+              </AlertDescription>
+            </Alert>
+          ) : upcomingLoading ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-12 w-12 animate-spin text-green-600" />
+            </div>
+          ) : upcomingMatches && upcomingMatches.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {upcomingMatches.map((match) => (
+                <Card 
+                  key={match.id} 
+                  className="overflow-hidden border-2 border-green-300 hover:border-green-500 hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                >
+                  <div className="relative h-32 bg-gradient-to-br from-green-600 to-green-800 overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div className="absolute top-3 right-3">
+                      <Badge className="bg-green-500 text-white font-bold">
+                        {match.matchType.toUpperCase()}
+                      </Badge>
+                    </div>
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <h4 className="text-white font-bold text-lg truncate">{match.name}</h4>
+                    </div>
+                  </div>
+
+                  <CardContent className="p-4">
+                    <div className="flex items-center text-sm text-gray-600 mb-4">
+                      <MapPin className="h-4 w-4 mr-1 text-green-600" />
+                      <span className="truncate">{match.venue}</span>
+                    </div>
+
+                    <div className="space-y-3 mb-4">
+                      {match.teamInfo.map((team, idx) => (
+                        <div key={idx} className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
+                          <div className="flex items-center gap-3">
+                            {team.img && (
+                              <img 
+                                src={team.img} 
+                                alt={team.shortname}
+                                className="w-8 h-8 rounded-full object-cover"
+                                onError={(e) => {
+                                  (e.target as HTMLImageElement).style.display = 'none';
+                                }}
+                              />
+                            )}
+                            <span className="font-semibold text-gray-800">
+                              {team.shortname || team.name}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Calendar className="h-4 w-4 mr-1 text-green-600" />
+                        <span>{new Date(match.dateTimeGMT).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Clock className="h-4 w-4 mr-1 text-green-600" />
+                        <span>{new Date(match.dateTimeGMT).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <Card className="border-2 border-green-200 max-w-2xl mx-auto">
+              <CardContent className="py-12 text-center">
+                <Trophy className="h-16 w-16 mx-auto mb-4 text-gray-400" />
+                <p className="text-gray-500 text-xl">No upcoming matches scheduled.</p>
+                <p className="text-gray-400 mt-2">Check back soon for new fixtures!</p>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </section>
 

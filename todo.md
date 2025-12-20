@@ -600,3 +600,18 @@
 - [x] Show match scores in readable format
 - [x] Add venue and date/time display
 - [x] Implement 30-second auto-refresh for live matches
+
+## Restore Match Sections to Homepage
+- [x] Add Current Matches section back to Home.tsx using Cricket Data API
+- [x] Add Upcoming Matches section back to Home.tsx using Cricket Data API
+- [x] Display team flags/logos in homepage match cards
+- [x] Show live scores with auto-refresh every 30 seconds
+- [x] Design beautiful match cards matching homepage style
+
+## Fix Cricket Data API Integration
+- [x] Review Cricket Data API documentation thoroughly
+- [x] Rewrite cricket-data-api.ts with correct API structure
+- [x] Fix API response parsing and error handling
+- [x] Update routers to use corrected API functions
+- [x] Test with both API keys (CricketData U working, Lifetime Free rate-limited)
+- [x] Verify matches display correctly on homepage
