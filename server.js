@@ -40,6 +40,19 @@ app.get('*.php', (req, res) => {
   res.redirect(htmlPath);
 });
 
-app.listen(PORT, () => {
-  console.log(`[${new Date().toLocaleTimeString()}] HSCricket Gaming Portal running on http://localhost:${PORT}`);
+// Health check endpoint for deployment
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error('Error:', err);
+  res.status(500).send('Internal Server Error');
+});
+
+// Bind to 0.0.0.0 for production environments
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`[${new Date().toLocaleTimeString()}] HSCricket Gaming Portal running on http://${HOST}:${PORT}`);
 });
