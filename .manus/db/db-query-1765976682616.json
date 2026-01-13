@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `cricbuzz_cache` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `cacheKey` varchar(100) NOT NULL UNIQUE,\n  `data` json NOT NULL,\n  `createdAt` timestamp NOT NULL DEFAULT (now()),\n  `expiresAt` timestamp NOT NULL,\n  CONSTRAINT `cricbuzz_cache_id` PRIMARY KEY(`id`),\n  INDEX `cache_key_idx` (`cacheKey`),\n  INDEX `expires_at_idx` (`expiresAt`)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user Hbsm33TssSr3JiD.dbad1b70f57c --database gHHvAAaHyz7L6qy27ugd5J --execute CREATE TABLE IF NOT EXISTS `cricbuzz_cache` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `cacheKey` varchar(100) NOT NULL UNIQUE,\n  `data` json NOT NULL,\n  `createdAt` timestamp NOT NULL DEFAULT (now()),\n  `expiresAt` timestamp NOT NULL,\n  CONSTRAINT `cricbuzz_cache_id` PRIMARY KEY(`id`),\n  INDEX `cache_key_idx` (`cacheKey`),\n  INDEX `expires_at_idx` (`expiresAt`)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 2097
-}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Back to Space</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #000; color: #fff; }
+        canvas { border: 2px solid #00ffff; display: block; margin: 20px auto; background: #000; }
+        #info { margin: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Back to Space</h1>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <div id="info">Use Arrow Keys to navigate. Collect artifacts!</div>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const ship = { x: 350, y: 350, width: 40, height: 40, speed: 5 };
+        const artifacts = [];
+        const asteroids = [];
+        let score = 0;
+        let keys = {};
+        
+        window.addEventListener('keydown', (e) => keys[e.key] = true);
+        window.addEventListener('keyup', (e) => keys[e.key] = false);
+        
+        function update() {
+            if (keys['ArrowLeft']) ship.x -= ship.speed;
+            if (keys['ArrowRight']) ship.x += ship.speed;
+            if (keys['ArrowUp']) ship.y -= ship.speed;
+            if (keys['ArrowDown']) ship.y += ship.speed;
+            
+            ship.x = Math.max(0, Math.min(canvas.width - ship.width, ship.x));
+            ship.y = Math.max(0, Math.min(canvas.height - ship.height, ship.y));
+            
+            if (Math.random() < 0.01) {
+                artifacts.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: 10
+                });
+            }
+            
+            for (let i = artifacts.length - 1; i >= 0; i--) {
+                if (Math.hypot(ship.x - artifacts[i].x, ship.y - artifacts[i].y) < 30) {
+                    artifacts.splice(i, 1);
+                    score++;
+                }
+            }
+        }
+        
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ffff';
+            ctx.fillRect(ship.x, ship.y, ship.width, ship.height);
+            
+            ctx.fillStyle = '#ffff00';
+            for (let artifact of artifacts) {
+                ctx.beginPath();
+                ctx.arc(artifact.x, artifact.y, artifact.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            ctx.fillStyle = '#fff';
+            ctx.font = '20px Arial';
+            ctx.fillText('Artifacts: ' + score, 10, 30);
+        }
+        
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        gameLoop();
+    </script>
+</body>
+</html>

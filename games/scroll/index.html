@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Scroll! Fighting Game</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #1a1a1a; color: #fff; }
+        canvas { border: 2px solid #ffff00; display: block; margin: 20px auto; background: #000; }
+        #info { margin: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>⚔️ Scroll!</h1>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <div id="info">Arrow Keys to move, Space to attack!</div>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const player = { x: 100, y: 300, width: 40, height: 40, health: 100, attacking: false };
+        const enemy = { x: 650, y: 300, width: 40, height: 40, health: 100 };
+        let keys = {};
+        
+        window.addEventListener('keydown', (e) => {
+            keys[e.key] = true;
+            if (e.code === 'Space') player.attacking = true;
+        });
+        window.addEventListener('keyup', (e) => keys[e.key] = false);
+        
+        function update() {
+            if (keys['ArrowLeft']) player.x -= 5;
+            if (keys['ArrowRight']) player.x += 5;
+            if (keys['ArrowUp']) player.y -= 5;
+            if (keys['ArrowDown']) player.y += 5;
+            
+            if (player.attacking && Math.hypot(player.x - enemy.x, player.y - enemy.y) < 100) {
+                enemy.health -= 1;
+                player.attacking = false;
+            }
+            
+            if (Math.random() < 0.02) {
+                if (Math.random() < 0.5) enemy.x -= 3;
+                else enemy.x += 3;
+            }
+            
+            if (Math.hypot(player.x - enemy.x, player.y - enemy.y) < 80) {
+                player.health -= 0.1;
+            }
+            
+            if (player.health <= 0 || enemy.health <= 0) {
+                alert('Game Over! Final Score: ' + Math.floor((100 - player.health) * 10));
+                location.reload();
+            }
+        }
+        
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff00';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+            
+            ctx.fillStyle = '#fff';
+            ctx.font = '16px Arial';
+            ctx.fillText('Player HP: ' + Math.floor(player.health), 10, 30);
+            ctx.fillText('Enemy HP: ' + Math.floor(enemy.health), canvas.width - 150, 30);
+        }
+        
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        gameLoop();
+    </script>
+</body>
+</html>

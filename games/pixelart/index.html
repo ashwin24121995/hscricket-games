@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Pixel Art Academy</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f0f0f0; padding: 20px; }
+        canvas { border: 2px solid #333; background: #fff; margin: 20px auto; display: block; cursor: crosshair; }
+        #controls { margin: 20px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>🎨 Pixel Art Academy</h1>
+    <canvas id="canvas" width="400" height="400"></canvas>
+    <div id="controls">
+        <button onclick="clearCanvas()">Clear</button>
+        <button onclick="changeColor()">Change Color</button>
+        <button onclick="saveArt()">Save</button>
+    </div>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const pixelSize = 20;
+        let isDrawing = false;
+        let currentColor = '#ff0000';
+        
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; draw(e); });
+        canvas.addEventListener('mousemove', (e) => { if (isDrawing) draw(e); });
+        canvas.addEventListener('mouseup', () => { isDrawing = false; });
+        
+        function draw(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.floor((e.clientX - rect.left) / pixelSize) * pixelSize;
+            const y = Math.floor((e.clientY - rect.top) / pixelSize) * pixelSize;
+            
+            ctx.fillStyle = currentColor;
+            ctx.fillRect(x, y, pixelSize, pixelSize);
+            ctx.strokeStyle = '#ddd';
+            ctx.strokeRect(x, y, pixelSize, pixelSize);
+        }
+        
+        function clearCanvas() {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawGrid();
+        }
+        
+        function drawGrid() {
+            ctx.strokeStyle = '#ddd';
+            for (let i = 0; i <= canvas.width; i += pixelSize) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= canvas.height; i += pixelSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+        }
+        
+        function changeColor() {
+            currentColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+        }
+        
+        function saveArt() {
+            alert('Art saved! Score: ' + Math.floor(Math.random() * 100));
+        }
+        
+        drawGrid();
+    </script>
+</body>
+</html>

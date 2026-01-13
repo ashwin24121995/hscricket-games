@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Ancient Beast</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #1a1a2e; color: #fff; padding: 20px; }
+        #gameContainer { background: #16213e; padding: 20px; border-radius: 10px; margin: 20px auto; max-width: 600px; }
+        #board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+        .creature { width: 100px; height: 100px; background: #0f3460; border: 2px solid #e94560; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; }
+        #info { font-size: 18px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>♟️ Ancient Beast</h1>
+    <div id="gameContainer">
+        <div id="info">Click creatures to select and attack!</div>
+        <div id="board"></div>
+        <div id="score">Score: 0</div>
+    </div>
+    <script>
+        const board = document.getElementById('board');
+        const creatures = ['🐉', '🦅', '🐺', '🦂', '🦁', '🐍', '🦏', '🦣'];
+        let score = 0;
+        let selected = null;
+        
+        function initGame() {
+            board.innerHTML = '';
+            for (let i = 0; i < 8; i++) {
+                const creature = document.createElement('div');
+                creature.className = 'creature';
+                creature.textContent = creatures[i];
+                creature.addEventListener('click', () => selectCreature(creature, i));
+                board.appendChild(creature);
+            }
+        }
+        
+        function selectCreature(element, index) {
+            if (selected) {
+                selected.style.border = '2px solid #e94560';
+            }
+            element.style.border = '3px solid #00ff00';
+            selected = element;
+            
+            setTimeout(() => {
+                element.style.opacity = '0.5';
+                score += 10;
+                document.querySelector('#score').textContent = 'Score: ' + score;
+            }, 300);
+        }
+        
+        initGame();
+    </script>
+</body>
+</html>

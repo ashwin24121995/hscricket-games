@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>nano-wirebot</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #222; color: #fff; }
+        canvas { border: 2px solid #00ff00; display: block; margin: 20px auto; background: #000; }
+        #info { margin: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>🤖 nano-wirebot</h1>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <div id="info">Use Arrow Keys to move. Collect all wires!</div>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const player = { x: 50, y: 300, width: 30, height: 30, speed: 5 };
+        const platforms = [
+            { x: 0, y: 350, width: 800, height: 50 },
+            { x: 100, y: 280, width: 200, height: 20 },
+            { x: 500, y: 250, width: 200, height: 20 },
+            { x: 300, y: 150, width: 200, height: 20 }
+        ];
+        const wires = [
+            { x: 150, y: 250, collected: false },
+            { x: 550, y: 220, collected: false },
+            { x: 350, y: 120, collected: false }
+        ];
+        
+        let keys = {};
+        let velocityY = 0;
+        let score = 0;
+        
+        window.addEventListener('keydown', (e) => keys[e.key] = true);
+        window.addEventListener('keyup', (e) => keys[e.key] = false);
+        
+        function update() {
+            if (keys['ArrowLeft']) player.x -= player.speed;
+            if (keys['ArrowRight']) player.x += player.speed;
+            if (keys[' ']) velocityY = -12;
+            
+            velocityY += 0.6;
+            player.y += velocityY;
+            
+            let onPlatform = false;
+            for (let platform of platforms) {
+                if (player.y + player.height >= platform.y &&
+                    player.y + player.height <= platform.y + platform.height + 5 &&
+                    player.x + player.width > platform.x &&
+                    player.x < platform.x + platform.width) {
+                    velocityY = 0;
+                    player.y = platform.y - player.height;
+                    onPlatform = true;
+                }
+            }
+            
+            for (let wire of wires) {
+                if (!wire.collected &&
+                    Math.hypot(player.x - wire.x, player.y - wire.y) < 30) {
+                    wire.collected = true;
+                    score++;
+                }
+            }
+            
+            if (player.y > canvas.height) {
+                player.y = 300;
+                score = 0;
+            }
+        }
+        
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff00';
+            for (let platform of platforms) {
+                ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+            }
+            
+            ctx.fillStyle = '#ffff00';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            
+            ctx.fillStyle = '#ff0000';
+            for (let wire of wires) {
+                if (!wire.collected) {
+                    ctx.beginPath();
+                    ctx.arc(wire.x, wire.y, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            ctx.fillStyle = '#fff';
+            ctx.font = '20px Arial';
+            ctx.fillText('Wires: ' + score + '/3', 10, 30);
+        }
+        
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        gameLoop();
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Push Back</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #e3f2fd; padding: 20px; }
+        canvas { border: 2px solid #1976d2; display: block; margin: 20px auto; background: #b3e5fc; }
+        #info { margin: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>⛵ Push Back</h1>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <div id="info">Click to create currents. Guide boats to safety!</div>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const boats = [];
+        const currents = [];
+        let score = 0;
+        
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            currents.push({
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top,
+                radius: 50,
+                life: 100
+            });
+        });
+        
+        function init() {
+            for (let i = 0; i < 3; i++) {
+                boats.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: 0,
+                    vy: 0,
+                    size: 20
+                });
+            }
+        }
+        
+        function update() {
+            for (let boat of boats) {
+                for (let current of currents) {
+                    const dist = Math.hypot(boat.x - current.x, boat.y - current.y);
+                    if (dist < current.radius) {
+                        const angle = Math.atan2(current.y - boat.y, current.x - boat.x);
+                        boat.vx += Math.cos(angle) * 0.5;
+                        boat.vy += Math.sin(angle) * 0.5;
+                    }
+                }
+                boat.x += boat.vx;
+                boat.y += boat.vy;
+                boat.vx *= 0.95;
+                boat.vy *= 0.95;
+                
+                if (boat.x < 0 || boat.x > canvas.width || boat.y < 0 || boat.y > canvas.height) {
+                    score++;
+                }
+            }
+            
+            currents.forEach(c => c.life--);
+            currents = currents.filter(c => c.life > 0);
+        }
+        
+        function draw() {
+            ctx.fillStyle = '#b3e5fc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#ff6f00';
+            for (let boat of boats) {
+                ctx.fillRect(boat.x - 10, boat.y - 10, 20, 20);
+            }
+            
+            ctx.strokeStyle = '#1976d2';
+            ctx.lineWidth = 2;
+            for (let current of currents) {
+                ctx.beginPath();
+                ctx.arc(current.x, current.y, current.radius, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            
+            ctx.fillStyle = '#000';
+            ctx.font = '20px Arial';
+            ctx.fillText('Saved: ' + score, 10, 30);
+        }
+        
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        init();
+        gameLoop();
+    </script>
+</body>
+</html>
