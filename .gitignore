@@ -29,3 +29,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 .cache/
+
+# Server configs (not needed for Node.js)
+nginx.conf
+web.config
+.htaccess
