@@ -656,3 +656,15 @@
 - [x] Test match detail page with improved error handling
 - [x] Update API key to 1a822521-d7e0-46ff-98d3-3e51020863f3
 - [x] Write vitest test to validate API key works correctly
+
+## Replace Website with New Zip File
+- [ ] Create final checkpoint backup of current website
+- [ ] Extract hscricket-games-with-compliance.zip file
+- [ ] Inspect new file structure and contents
+- [ ] Clear current project directory (except .env and critical files)
+- [ ] Copy new files to project directory
+- [ ] Install dependencies with pnpm install
+- [ ] Push database schema if needed
+- [ ] Restart dev server
+- [ ] Test new website functionality
+- [ ] Create deployment checkpoint
